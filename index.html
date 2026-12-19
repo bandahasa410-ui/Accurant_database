@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121418">
+<title>Arsip Accurant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon fill='%23e8923f' points='32,2 36.4,21.4 53.2,10.8 42.6,27.6 62,32 42.6,36.4 53.2,53.2 36.4,42.6 32,62 27.6,42.6 10.8,53.2 21.4,36.4 2,32 21.4,27.6 10.8,10.8 27.6,21.4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23121418'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#ece6d9;--mute:#aaa498;--dim:#7d7a72;
+  --acc:#e8923f;--acc2:#ffbc6e;--accd:#9c5a22;
+  --jade:#80bba8;--blood:#c4524a;--bloodd:#6e2420;--miss:#e0776b;
+  --glass:rgb(15 17 22/.72);--glass2:rgb(24 27 34/.82);--stone:rgb(34 37 45/.78);
+  --line:rgb(214 205 186/.14);--line2:rgb(232 146 63/.42);
+  --hd:"Cinzel",Georgia,serif;--tx:"Cormorant Garamond",Georgia,serif;--ui:"Alegreya Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --hh:66px;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:#0f1114}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--ui);overflow-x:clip;min-height:100vh}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:700;line-height:1.12;margin:0;letter-spacing:.02em}
+a{color:var(--jade);text-underline-offset:3px}
+a:hover{color:#a9dccb}
+.code{font:500 12px/1.3 var(--mono);color:var(--acc);letter-spacing:.06em;opacity:.9}
+.ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--stone);border-radius:6px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .2s,box-shadow .2s,background .2s;color:var(--ink)}
+button:hover{border-color:var(--line2);box-shadow:0 0 16px rgb(232 146 63/.18)}
+a.btn{border:1px solid var(--line);background:var(--stone);border-radius:6px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+a.btn:hover{border-color:var(--line2);box-shadow:0 0 16px rgb(232 146 63/.18);color:var(--ink)}
+button.pri{background:linear-gradient(180deg,#f2a352,#c46a26);border-color:#f0a050;color:#1c1105;font-weight:700;text-shadow:0 1px 0 rgb(255 220 170/.35);box-shadow:0 0 18px rgb(232 146 63/.3),inset 0 1px 0 rgb(255 230 190/.5)}
+button.pri:hover{box-shadow:0 0 26px rgb(232 146 63/.55),inset 0 1px 0 rgb(255 230 190/.5)}
+button.bad{border-color:rgb(196 82 74/.55);color:#f1b3ab}
+button.bad:hover{box-shadow:0 0 16px rgb(196 82 74/.3)}
+button.seal{background:linear-gradient(180deg,#8a2e28,#5a1b18);border-color:#b8453c;color:#f6dcd4;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:rgb(10 11 14/.7);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--line2)}
+select option:disabled{color:#777}
+::selection{background:rgb(232 146 63/.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- atmosphere ---------- */
+.bg{position:fixed;inset:0;z-index:-3;background:#15171b url(assets/latar.jpg) center 35%/cover no-repeat;transform:scale(1.02)}
+@media (max-aspect-ratio:3/4){.bg{background-image:url(assets/latar-hp.jpg);background-position:center top}}
+.veil{position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity .8s;
+  background:radial-gradient(ellipse 120% 90% at 50% 30%,transparent 35%,rgb(8 9 12/.7) 100%),linear-gradient(180deg,rgb(10 11 14/.3),rgb(10 11 14/.55) 45%,rgb(10 11 14/.78))}
+body[data-view=home] .veil{background:radial-gradient(ellipse 120% 90% at 50% 25%,transparent 35%,rgb(8 9 12/.7) 100%),linear-gradient(180deg,rgb(10 11 14/.15),rgb(10 11 14/.25) 35%,rgb(10 11 14/.85) 70%,rgb(10 11 14/.94))}
+.fog{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fog i{position:absolute;left:0;bottom:-12%;width:200%;height:55%;background:radial-gradient(ellipse 30% 45% at 20% 60%,rgb(205 210 220/.13),transparent 70%),radial-gradient(ellipse 25% 40% at 65% 70%,rgb(205 210 220/.1),transparent 70%);background-size:50% 100%;background-repeat:repeat-x;filter:blur(10px);animation:drift 90s linear infinite}
+.fog i+i{bottom:-22%;height:45%;opacity:.8;animation-duration:140s;animation-direction:reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#embers{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;min-height:var(--hh);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgb(12 13 17/.88),rgb(12 13 17/.7));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:sticky;top:0;z-index:6}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc) 50%,transparent);opacity:.55}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:30px;height:30px;filter:drop-shadow(0 0 8px rgb(232 146 63/.6))}
+.brand h1{font-size:21px;letter-spacing:.16em;font-weight:900;text-transform:uppercase}
+.brand h1 span{color:var(--acc)}
+.sbox{position:relative;margin-left:auto;width:min(380px,40vw)}
+.sbox .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim)}
+#q{padding-left:36px;background:rgb(10 11 14/.6)}
+#menu{display:none}
+#sync{white-space:nowrap;font:500 11px var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+@media(max-width:820px){#menu{display:inline-flex}.sbox{width:auto;flex:1 1 100%;order:5;margin:0}header{flex-wrap:wrap}#sync{margin-left:auto}.brand h1{font-size:17px}}
+
+/* ---------- layout ---------- */
+#wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - var(--hh))}
+aside{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));overflow:auto;background:linear-gradient(180deg,rgb(12 13 17/.82),rgb(12 13 17/.7));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-right:1px solid var(--line);padding:16px 12px 24px;display:flex;flex-direction:column;gap:12px}
+aside .bar{display:flex;gap:8px}
+aside .bar button{flex:1;font-size:15px;padding:8px}
+.lbl{font:700 11px var(--hd);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;padding:4px 8px 0}
+.mob{display:none;width:100%}
+.tree{flex:1}
+.tree ul{list-style:none;margin:0;padding-left:14px;border-left:1px solid rgb(232 146 63/.14)}
+.tree>ul{padding-left:0;border:0}
+.f{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;min-height:38px;color:var(--ink)}
+.f .ic{color:var(--acc);opacity:.75}
+.f:hover,.f.on{background:rgb(232 146 63/.08)}
+.f.on{box-shadow:inset 3px 0 var(--acc)}
+.f b{font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f .n{font:12px var(--mono);color:var(--dim)}
+.f .lk{color:var(--blood);display:inline-flex}
+.f .lk .ic{color:var(--blood);opacity:1}
+.f.sealed b{color:#e6c9c2}
+.e{display:block;padding:4px 8px 4px 30px;font-size:15px;color:var(--mute);text-decoration:none;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e:hover,.e.on{background:rgb(232 146 63/.08);color:var(--ink)}
+.e.on{color:var(--acc2)}
+.foot{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.foot button,.foot a.btnl{justify-content:flex-start;background:transparent;border-color:transparent;font-size:15px;color:var(--mute);min-height:40px;padding:6px 10px}
+.foot button:hover,.foot a.btnl:hover{background:rgb(232 146 63/.08);border-color:var(--line);color:var(--ink);box-shadow:none}
+.foot a.btnl{display:flex;align-items:center;gap:7px;text-decoration:none;border:1px solid transparent;border-radius:6px}
+main{padding:28px clamp(14px,4vw,48px) 90px;max-width:1260px;width:100%}
+@media(max-width:820px){#wrap{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:0;height:auto;z-index:10;display:none;padding-top:12px;background:rgb(10 11 14/.94)}aside.open{display:flex}.mob{display:inline-flex}}
+
+/* ---------- content ---------- */
+.sheet{background:var(--glass);backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 60px rgb(0 0 0/.45),inset 0 1px 0 rgb(255 255 255/.04);position:relative}
+.sheet::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgb(232 146 63/.6),transparent)}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.crumb a{text-decoration:none;color:var(--mute);font-size:14px;letter-spacing:.04em}
+.crumb a:hover{color:var(--acc2)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding-bottom:16px;margin-bottom:24px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--acc),rgb(232 146 63/.15) 60%,transparent)}
+.top h2{font-size:clamp(30px,5vw,48px);text-shadow:0 2px 18px rgb(0 0 0/.6)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.st{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;padding:3px 8px;border:1px solid currentColor;border-radius:3px;vertical-align:2px}
+.st.draf{color:var(--mute)}.st.final{color:var(--jade)}.st.rahasia{color:var(--blood);background:rgb(196 82 74/.1)}
+.art{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:34px;align-items:start}
+.body{font:500 20px/1.65 var(--tx);max-width:70ch;color:#efe8da}
+.body>p:first-child::first-letter{font:900 3.2em/0.9 var(--hd);float:left;margin:6px 10px 0 0;color:var(--acc);text-shadow:0 0 18px rgb(232 146 63/.45)}
+.body h3{font-size:22px;margin:30px 0 10px;padding-bottom:6px;color:var(--acc2);border-bottom:1px solid rgb(232 146 63/.25);letter-spacing:.06em}
+.body p{margin:0 0 14px}
+.body ul{margin:0 0 14px;padding-left:24px}
+.body li::marker{color:var(--acc)}
+.body a.miss{color:var(--miss);text-decoration-style:dotted}
+.body a.lockd{color:#e6c9c2}
+.info{background:var(--glass2);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0/.35)}
+.info .hd{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;background:linear-gradient(180deg,rgb(232 146 63/.14),transparent)}
+.info .hd h3{font-size:19px}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.info dt,.info dd{margin:0;padding:9px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.info dt{color:var(--mute);padding-right:6px;font-family:var(--hd);font-size:12px;letter-spacing:.08em;text-transform:uppercase;align-self:center}
+.info dd{padding-left:6px}
+.info .tg{padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:12px var(--mono);background:rgb(232 146 63/.1);color:var(--acc2);padding:4px 9px;border-radius:3px;border:1px solid rgb(232 146 63/.25);min-height:0}
+.back{margin-top:38px;border-top:1px solid var(--line);padding-top:14px}
+.back h4{margin:0 0 8px;font-size:13px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.back a{margin-right:14px;font-family:var(--tx);font-size:19px}
+@media(max-width:900px){.art{grid-template-columns:minmax(0,1fr)}.info{order:-1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{background:var(--stone);border:1px solid var(--line);border-radius:10px;padding:15px 17px;text-decoration:none;color:var(--ink);display:block;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;transition:opacity .25s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 12px 30px rgb(0 0 0/.45),0 0 24px rgb(232 146 63/.12);color:var(--ink)}
+.card:hover::after{opacity:1}
+.card h3{font-size:19px;margin:8px 0 5px;display:flex;gap:8px;align-items:center}
+.card p{margin:0;font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.sealed{background:linear-gradient(160deg,rgb(110 36 32/.35),var(--stone));border-color:rgb(196 82 74/.35)}
+.card.sealed h3 .ic{color:var(--blood)}
+.sec{font:700 12px var(--hd);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb(232 146 63/.35),transparent)}
+.sec:first-child{margin-top:0}
+.how{margin:0;padding-left:22px;display:grid;gap:6px;max-width:70ch;color:var(--mute)}
+.how b{color:var(--ink)}
+.empty{border:1px dashed rgb(232 146 63/.28);border-radius:10px;padding:30px;text-align:center;color:var(--mute);background:rgb(10 11 14/.35)}
+.empty p{margin:0 0 14px}
+
+/* hero */
+.hero{min-height:min(58vh,560px);display:flex;flex-direction:column;justify-content:flex-end;padding:30px 4px 34px}
+.hero .code{color:var(--acc2)}
+.hero h2{font-size:clamp(42px,8vw,92px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;line-height:.95;margin:10px 0 12px;text-shadow:0 4px 30px rgb(0 0 0/.85),0 0 40px rgb(232 146 63/.18)}
+.hero h2 span{display:block;font-size:.42em;letter-spacing:.42em;color:var(--acc);font-weight:700;margin-bottom:6px;text-shadow:0 0 24px rgb(232 146 63/.55)}
+.hero p{font:italic 500 clamp(19px,2.2vw,23px)/1.45 var(--tx);color:#e2dccf;max-width:56ch;margin:0;text-shadow:0 2px 12px rgb(0 0 0/.9)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stats div{background:rgb(12 13 17/.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-top-color:rgb(232 146 63/.5);border-radius:8px;padding:10px 18px;min-width:110px}
+.stats div b{display:block;font:900 30px var(--hd);color:var(--acc2);text-shadow:0 0 16px rgb(232 146 63/.4)}
+.stats div span{font:700 11px var(--hd);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+
+/* seal */
+.sealbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid rgb(196 82 74/.45);border-radius:10px;background:linear-gradient(90deg,rgb(110 36 32/.45),rgb(110 36 32/.12));margin-bottom:22px}
+.sealbar p{margin:0;display:flex;gap:10px;align-items:center;color:#f1d6cf}
+.sealbar .ic{color:var(--blood);width:1.4em;height:1.4em}
+.vault{text-align:center;padding:50px 20px;border:1px solid rgb(196 82 74/.35);border-radius:12px;background:radial-gradient(ellipse at 50% 0%,rgb(196 82 74/.22),transparent 65%),rgb(10 11 14/.4)}
+.vault .sig{width:86px;height:86px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;border:2px solid rgb(196 82 74/.7);background:radial-gradient(circle,#7d2620,#3c110f);box-shadow:0 0 40px rgb(196 82 74/.35),inset 0 0 18px rgb(0 0 0/.6)}
+.vault .sig .ic{width:38px;height:38px;color:#f6d3c9}
+.vault h3{font-size:26px;letter-spacing:.12em;margin-bottom:8px}
+.vault p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
+.stamp{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--hd);letter-spacing:.2em;color:#f1b3ab;border:1px solid rgb(196 82 74/.6);border-radius:3px;padding:3px 8px;background:rgb(110 36 32/.35);text-transform:uppercase}
+
+/* history */
+.hist{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.vlist{display:grid;gap:6px;max-height:70vh;overflow:auto;padding-right:4px}
+.v{display:flex;text-align:left;width:100%;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;background:rgb(10 11 14/.45)}
+.v.on{border-color:var(--acc);background:rgb(232 146 63/.1);box-shadow:inset 3px 0 var(--acc)}
+.v b{font-weight:500;font-size:15px}
+.v small{color:var(--mute);font-size:13px}
+.v .now{font:500 10px var(--mono);color:var(--jade);letter-spacing:.1em}
+.diff{font:14px/1.6 var(--mono);background:rgb(8 9 12/.6);border:1px solid var(--line);border-radius:8px;padding:10px 0;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.diff div{padding:0 14px 0 30px;position:relative}
+.diff div::before{position:absolute;left:12px;color:var(--dim)}
+.diff .add{background:rgb(128 187 168/.12);color:#bfe6d8}.diff .add::before{content:"+";color:var(--jade)}
+.diff .del{background:rgb(196 82 74/.14);color:#f0b9b1;text-decoration:line-through;text-decoration-color:rgb(196 82 74/.5)}.diff .del::before{content:"−";color:var(--blood)}
+.diff .same{color:var(--dim)}
+.chg{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:15px}
+.chg b{color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{min-height:36px;padding:4px 12px;font-size:14px}
+.tabs button.on{border-color:var(--acc);color:var(--acc2)}
+@media(max-width:820px){.hist{grid-template-columns:minmax(0,1fr)}.vlist{max-height:240px}}
+.rows{display:grid;gap:8px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgb(10 11 14/.4)}
+.trow h3{font-size:18px}
+.trow small{color:var(--mute)}
+
+/* dialog */
+dialog{border:1px solid rgb(232 146 63/.35);border-radius:12px;background:linear-gradient(180deg,rgb(26 28 35/.97),rgb(15 17 21/.97));color:var(--ink);padding:0;width:min(740px,94vw);box-shadow:0 30px 80px rgb(0 0 0/.7),0 0 40px rgb(232 146 63/.1)}
+dialog::backdrop{background:rgb(5 6 8/.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog form{padding:22px;display:grid;gap:13px}
+dialog h3{font-size:22px;letter-spacing:.06em;color:var(--acc2)}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
+label.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 44px;gap:6px;margin-bottom:6px}
+.kv button{padding:0}
+textarea{min-height:240px;resize:vertical;line-height:1.55;font-family:var(--tx);font-size:18px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.warn{font-size:14px;margin:0;padding:10px 12px;border-left:3px solid var(--blood);background:rgb(196 82 74/.1);color:#f1c9c2}
+.err{color:var(--miss);font-size:14px;margin:0;min-height:1.2em}
+.btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;background:rgb(16 18 23/.95);border:1px solid var(--line2);color:var(--ink);padding:10px 18px;border-radius:8px;box-shadow:0 10px 30px rgb(0 0 0/.5);transition:opacity .25s,transform .25s;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body data-view="home">
+<div class="bg" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="fog" aria-hidden="true"><i></i><i></i></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header>
+  <button id="menu" aria-label="Buka folder">☰</button>
+  <a class="brand" href="#home" aria-label="Beranda Arsip Accurant">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="#e8923f" points="32,2 36.4,21.4 53.2,10.8 42.6,27.6 62,32 42.6,36.4 53.2,53.2 36.4,42.6 32,62 27.6,42.6 10.8,53.2 21.4,36.4 2,32 21.4,27.6 10.8,10.8 27.6,21.4"/><circle cx="32" cy="32" r="8" fill="#121418"/><circle cx="32" cy="32" r="4" fill="#ffbc6e"/></svg>
+    <h1>Arsip <span>Accurant</span></h1>
+  </a>
+  <div class="sbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Cari entri, kode, atau tag…" aria-label="Cari"></div>
+  <span id="sync">● memuat arsip…</span>
+</header>
+
+<div id="wrap">
+  <aside id="side">
+    <button id="close" class="mob">✕ Tutup</button>
+    <div class="bar"><button id="newF">+ Folder</button><button id="newE" class="pri">+ Entri</button></div>
+    <div class="lbl">Ruang Arsip</div>
+    <nav class="tree" id="tree" aria-label="Folder arsip"></nav>
+    <div class="foot">
+      <a class="btnl" href="#sampah" id="trashLink"></a>
+      <button id="exp" type="button"></button>
+      <button id="imp" type="button"></button>
+      <input id="impf" type="file" accept="application/json,.json" hidden>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg"><form id="frm"></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=t=>t?new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'—';
+const svg=(d,extra='')=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const IC={
+  lock:svg('<path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3"/><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="currentColor" stroke="none"/>'),
+  open:svg('<path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 8.7-1.6"/><rect x="4.5" y="10.5" width="15" height="10" rx="2"/>'),
+  folder:svg('<path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.5l2 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>'),
+  hist:svg('<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/>'),
+  trash:svg('<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'),
+  down:svg('<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>'),
+  up:svg('<path d="M12 20V9m-5 5 5-5 5 5M5 4h14"/>')
+};
+let F={},E={},R={},db=null,mode='local',cur={view:'home',id:null,rev:null,tab:'diff'},q='';
+const unlocked=new Set(),fails={};
+const S={folders:()=>F,entries:()=>E,revisions:()=>R};
+
+/* ---------- storage ---------- */
+const LS='accurant-arsip-v1';
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');F=d.F||{};E=d.E||{};R=d.R||{}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({F,E,R}))}catch(e){sync('⚠ penyimpanan penuh, cadangkan arsip',1)}}
+function sync(t,bad){const s=$('#sync');s.textContent=t;s.style.color=bad?'var(--miss)':''}
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
+
+/* ---------- folder tree helpers ---------- */
+function path(fid){const a=[],seen=new Set();let f=F[fid];while(f&&!seen.has(f.id)){seen.add(f.id);a.unshift(f);f=F[f.parent]}return a}
+const lockedBy=fid=>{const p=path(fid);for(let i=p.length-1;i>=0;i--)if(p[i].lock&&!unlocked.has(p[i].id))return p[i];return null};
+const isLocked=fid=>!!lockedBy(fid);
+const hiddenBy=fid=>path(fid).find(f=>f.lock&&f.lock.hide&&!unlocked.has(f.id))||null;
+const isHidden=fid=>!!hiddenBy(fid);
+const kids=p=>Object.values(F).filter(f=>(f.parent||'')===(p||'')).sort((a,b)=>a.created-b.created);
+const isDesc=(id,anc)=>path(id).some(f=>f.id===anc);
+const live=()=>Object.values(E).filter(e=>!e.deleted);
+const visible=()=>live().filter(e=>!isHidden(e.folder));
+const inF=id=>live().filter(e=>e.folder===id).sort((a,b)=>a.title.localeCompare(b.title));
+function countAll(id){return inF(id).length+kids(id).reduce((s,k)=>s+countAll(k.id),0)}
+const revsOf=id=>Object.values(R).filter(r=>r.entry===id).sort((a,b)=>a.at-b.at);
+
+/* ---------- guarded writes: nothing inside a sealed folder can change ---------- */
+function allowed(kind,obj){
+  if(!obj)return false;
+  if(kind==='folders'){
+    const prev=F[obj.id];
+    if(prev&&isLocked(prev.id))return false;
+    if(prev&&(prev.parent||'')!==(obj.parent||'')&&isLocked(prev.parent))return false;
+    return !isLocked(obj.parent);
+  }
+  if(kind==='entries'){const prev=E[obj.id];if(prev&&isLocked(prev.folder))return false;return !isLocked(obj.folder)}
+  if(kind==='revisions')return !isLocked(E[obj.entry]?E[obj.entry].folder:obj.folder);
+  return false;
+}
+function denied(){toast('🔒 Folder ini tersegel. Buka segelnya dulu.');return false}
+async function put(kind,obj){
+  if(!allowed(kind,obj))return denied();
+  S[kind]()[obj.id]=obj;render();
+  if(db){try{await db.doc(kind+'/'+obj.id).set(obj)}catch(e){sync('⚠ gagal menyimpan, coba lagi',1)}}else lsSave();
+  return true;
+}
+async function del(kind,id){
+  if(!allowed(kind,S[kind]()[id]))return denied();
+  delete S[kind]()[id];render();
+  if(db){try{await db.doc(kind+'/'+id).delete()}catch(e){sync('⚠ gagal menghapus',1)}}else lsSave();
+  return true;
+}
+
+/* ---------- history: every change of an entry is kept as a version ---------- */
+const sig=e=>JSON.stringify([e.title,e.folder,e.status,e.fields,e.body,e.tags,!!e.deleted]);
+const snap=(e,note)=>({id:uid(),entry:e.id,at:Date.now(),note,title:e.title,folder:e.folder,status:e.status,fields:e.fields||[],body:e.body||'',tags:e.tags||[],code:e.code,deleted:e.deleted||null});
+async function saveEntry(obj,note){
+  const prev=E[obj.id];
+  if(!allowed('entries',obj))return denied();
+  if(prev&&sig(prev)===sig(obj))return true;
+  if(prev&&!revsOf(prev.id).length)await put('revisions',{...snap(prev,'versi awal'),at:prev.updated||Date.now()-1});
+  if(!await put('entries',obj))return false;
+  await put('revisions',snap(obj,note));
+  return true;
+}
+
+/* ---------- password seal (PBKDF2-SHA256) ---------- */
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16)));
+const canCrypto=()=>!!(window.crypto&&crypto.subtle);
+async function derive(pw,salt,iter){
+  const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(salt),iterations:iter},k,256));
+}
+async function makeLock(pw,hide){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iter=210000;return{salt,iter,hash:await derive(pw,salt,iter),hide:!!hide,at:Date.now()}}
+async function checkPw(f,pw){if(!f.lock)return true;return(await derive(pw,f.lock.salt,f.lock.iter))===f.lock.hash}
+let lastAct=Date.now();
+['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>lastAct=Date.now(),{passive:true}));
+setInterval(()=>{if(unlocked.size&&Date.now()-lastAct>15*60e3){unlocked.clear();render();toast('🔒 Semua segel dikunci lagi karena tidak ada aktivitas.')}},30e3);
+
+/* ---------- codes ---------- */
+const abbr=n=>(n.normalize('NFD').replace(/[^A-Za-z]/g,'').replace(/[AEIOUaeiou]/g,'').toUpperCase()+'XXX').slice(0,3);
+function fCode(parent,name){
+  const sib=Object.values(F).filter(f=>(f.parent||'')===(parent||'')).length+1;
+  const base=parent&&F[parent]?F[parent].code+'.':'';
+  return base+abbr(name)+'-Δ'+String(sib).padStart(2,'0');
+}
+function eCode(folder){
+  const pre=F[folder]?F[folder].code:'ACR';
+  const n=Object.values(E).filter(e=>e.folder===folder).reduce((m,e)=>Math.max(m,+((e.code||'').split('/').pop())||0),0)+1;
+  return pre+'/'+String(n).padStart(3,'0');
+}
+
+/* ---------- render ---------- */
+function treeHTML(p){
+  const ks=kids(p);if(!ks.length)return'';
+  return '<ul>'+ks.map(f=>{
+    const hid=isHidden(f.id),lk=isLocked(f.id),own=f.lock;
+    const icon=own?(lk?`<span class="lk">${IC.lock}</span>`:IC.open):IC.folder;
+    return `<li><div class="f${cur.view==='folder'&&cur.id===f.id?' on':''}${lk?' sealed':''}" data-f="${esc(f.id)}" tabindex="0" role="link">${icon}<b>${esc(f.name)}</b><span class="n">${hid?'∗':countAll(f.id)}</span></div>`+
+      (hid?'':inF(f.id).map(e=>`<a class="e${cur.id===e.id?' on':''}" href="#e-${esc(e.id)}">${esc(e.title)}</a>`).join('')+treeHTML(f.id))+'</li>'}).join('')+'</ul>';
+}
+function crumb(fid){return '<div class="crumb"><a href="#home">Arsip</a>'+path(fid).map(f=>` <span class="code">/</span> <a href="#f-${esc(f.id)}">${esc(f.name)}</a>`).join('')+'</div>'}
+const byTitle=t=>live().find(e=>e.title.toLowerCase()===t.trim().toLowerCase());
+function body(txt){
+  const link=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,t,l)=>{const e=byTitle(t);
+    if(e&&isHidden(e.folder))return `<a class="lockd" href="#e-${esc(e.id)}" title="Tersegel">${IC.lock} ${l||t}</a>`;
+    return e?`<a href="#e-${esc(e.id)}">${l||t}</a>`:`<a class="miss" href="#" data-new="${t}" title="Belum ada — klik untuk membuat">${l||t}</a>`});
+  const out=[];let list=null;
+  for(const raw of esc(txt||'').split(/\n/)){
+    const l=raw.trim();
+    if(/^-\s+/.test(l)){(list??=[]).push('<li>'+link(l.replace(/^-\s+/,''))+'</li>');continue}
+    if(list){out.push('<ul>'+list.join('')+'</ul>');list=null}
+    if(!l)continue;
+    const h=l.match(/^==\s*(.+?)\s*==$/);
+    out.push(h?'<h3>'+link(h[1])+'</h3>':'<p>'+link(l)+'</p>');
+  }
+  if(list)out.push('<ul>'+list.join('')+'</ul>');
+  return out.join('')||'<p class="hint">Belum ada isi. Tekan Sunting untuk menulis.</p>';
+}
+const stBadge=s=>`<span class="st ${esc(s||'draf')}">${esc((s||'draf').toUpperCase())}</span>`;
+const plain=t=>(t||'').replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g,'$1').replace(/==/g,'');
+const card=e=>`<a class="card" href="#e-${esc(e.id)}"><span class="code">${esc(e.code)}</span> ${stBadge(e.status)}${isLocked(e.folder)?' <span class="stamp">'+IC.lock+'</span>':''}<h3>${esc(e.title)}</h3><p>${esc(plain(e.body))}</p></a>`;
+const fcard=k=>{const hid=isHidden(k.id),lk=isLocked(k.id);return `<a class="card${lk?' sealed':''}" href="#f-${esc(k.id)}"><span class="code">${esc(k.code)}</span>${lk?' <span class="stamp">Tersegel</span>':''}<h3>${lk?IC.lock:IC.folder} ${esc(k.name)}</h3><p>${hid?'Isi disembunyikan':countAll(k.id)+' entri'}</p></a>`};
+function sealBar(fid,what){const o=lockedBy(fid);return `<div class="sealbar"><p>${IC.lock}<span>${what} tersegel oleh folder <b>${esc(o.name)}</b>. Tidak bisa diubah, dipindah, atau dihapus.</span></p><button class="seal" data-act="unlock" data-fid="${esc(o.id)}">${IC.open} Buka segel</button></div>`}
+function vault(fid,what){const o=hiddenBy(fid);return `<div class="vault"><div class="sig">${IC.lock}</div><h3>TERSEGEL</h3><p>${o.id===fid?what+' disegel dengan kata sandi.':what+' berada di dalam folder <b>'+esc(o.name)+'</b> yang disegel dengan kata sandi.'} Isinya hanya bisa dibaca setelah segel dibuka.</p><button class="seal" data-act="unlock" data-fid="${esc(o.id)}">${IC.open} Buka segel</button></div>`}
+const sheet=h=>`<div class="sheet">${h}</div>`;
+
+function sidebar(){
+  $('#tree').innerHTML=treeHTML('')||'<p class="hint" style="padding:8px">Belum ada folder.</p>';
+  const tn=Object.values(E).filter(e=>e.deleted&&!isHidden(e.folder)).length;
+  $('#trashLink').innerHTML=`${IC.trash} Sampah${tn?` <span class="code">(${tn})</span>`:''}`;
+  $('#exp').innerHTML=`${IC.down} Cadangkan arsip`;
+  $('#imp').innerHTML=`${IC.up} Pulihkan dari cadangan`;
+}
+
+function render(){
+  sidebar();
+  document.body.dataset.view=q?'search':cur.view;
+  const m=$('#main');
+  if(q){
+    const k=q.toLowerCase(),r=visible().filter(e=>[e.title,e.code,e.body,(e.tags||[]).join(' '),(e.fields||[]).flat().join(' ')].join(' ').toLowerCase().includes(k));
+    m.innerHTML=sheet(`<div class="top"><h2>Hasil: “${esc(q)}”</h2><span class="code">${r.length} entri</span></div>`+(r.length?'<div class="grid">'+r.map(card).join('')+'</div>':'<div class="empty">Tidak ada yang cocok.</div>'));return;
+  }
+  if(cur.view==='entry'&&E[cur.id]){
+    const e=E[cur.id];
+    if(isHidden(e.folder)){m.innerHTML=sheet(crumb(e.folder)+vault(e.folder,'Entri ini'));return}
+    const fl=(e.fields||[]).filter(f=>f[0]||f[1]),lk=isLocked(e.folder),nv=revsOf(e.id).length;
+    const bl=visible().filter(x=>x.id!==e.id&&(x.body||'').toLowerCase().includes('[['+e.title.toLowerCase()));
+    const acts=e.deleted?`<button data-act="restore" data-eid="${esc(e.id)}">Pulihkan dari sampah</button>`:lk?'':`<button class="pri" data-act="edit">Sunting</button><button class="bad" data-act="delE">${IC.trash} Hapus</button>`;
+    m.innerHTML=sheet(crumb(e.folder)+(lk?sealBar(e.folder,'Entri ini'):'')+(e.deleted?`<div class="sealbar"><p>${IC.trash}<span>Entri ini ada di Sampah sejak ${fmt(e.deleted)}.</span></p></div>`:'')+
+    `<div class="top"><div><span class="code">${esc(e.code)}</span><h2>${esc(e.title)}</h2></div><div class="acts"><a class="btn" href="#r-${esc(e.id)}">${IC.hist} Riwayat${nv?' ('+nv+')':''}</a>${acts}</div></div>
+    <div class="art"><div class="body">${body(e.body)}
+      ${bl.length?'<div class="back"><h4>Disebut di</h4>'+bl.map(x=>`<a href="#e-${esc(x.id)}">${esc(x.title)}</a>`).join('')+'</div>':''}</div>
+    <div class="info"><div class="hd"><h3>${esc(e.title)}</h3>${stBadge(e.status)}</div>
+      <dl>${fl.map(f=>`<dt>${esc(f[0])}</dt><dd>${f[1]?body(f[1]).replace(/^<p>|<\/p>$/g,''):'<span class="hint">—</span>'}</dd>`).join('')}<dt>Kode</dt><dd class="code">${esc(e.code)}</dd><dt>Diubah</dt><dd>${fmt(e.updated)}</dd></dl>
+      ${(e.tags||[]).length?'<div class="tg">'+e.tags.map(t=>`<button class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')+'</div>':''}</div></div>`);
+    return;
+  }
+  if(cur.view==='rev'&&E[cur.id]){renderHist(m);return}
+  if(cur.view==='trash'){renderTrash(m);return}
+  if(cur.view==='folder'&&F[cur.id]){
+    const f=F[cur.id];
+    if(isHidden(f.id)){m.innerHTML=sheet(crumb(f.parent)+`<div class="top"><div><span class="code">${esc(f.code)}</span><h2>${esc(f.name)}</h2></div></div>`+vault(f.id,'Folder ini'));return}
+    const es=inF(f.id),ks=kids(f.id),lk=isLocked(f.id);
+    let acts='';
+    if(!lk){
+      acts=`<button data-act="subF">+ Subfolder</button><button class="pri" data-act="newEhere">+ Entri di sini</button><button data-act="renF">Ubah folder</button>`+
+        (f.lock?`<button class="seal" data-act="relock">${IC.lock} Kunci lagi</button><button data-act="chgLock">Ubah sandi</button><button class="bad" data-act="rmLock">Lepas segel</button>`:`<button class="seal" data-act="lock">${IC.lock} Segel</button>`)+
+        `<button class="bad" data-act="delF">${IC.trash} Hapus</button>`;
+    }
+    m.innerHTML=sheet(crumb(f.parent)+(lk?sealBar(f.id,'Folder ini beserta seluruh isinya'):'')+`<div class="top"><div><span class="code">${esc(f.code)}</span>${f.lock?` <span class="stamp">${lk?'Tersegel':'Segel terbuka'}</span>`:''}<h2>${esc(f.name)}</h2></div><div class="acts">${acts}</div></div>`+
+    (ks.length?'<div class="sec">Subfolder</div><div class="grid">'+ks.map(fcard).join('')+'</div>':'')+
+    '<div class="sec">Entri</div>'+(es.length?'<div class="grid">'+es.map(card).join('')+'</div>':'<div class="empty">Folder ini masih kosong.</div>'));
+    return;
+  }
+  const all=visible(),rec=[...all].sort((a,b)=>b.updated-a.updated).slice(0,8),seals=Object.values(F).filter(f=>f.lock).length;
+  const how=`<div class="sec">Cara pakai</div><ol class="how"><li><b>Folder</b> = kategori (Karakter, Lokasi, dll). Lihat daftarnya di kiri${innerWidth<820?' (tombol ☰)':''}.</li><li><b>Entri</b> = satu halaman catatan. Klik folder, lalu tekan <b>+ Entri di sini</b>.</li><li>Setiap simpanan tercatat di <b>Riwayat</b>, dan entri yang dihapus masuk <b>Sampah</b> dulu, jadi tidak ada yang hilang begitu saja.</li><li>Tekan <b>Segel</b> di sebuah folder untuk menguncinya dengan kata sandi.</li></ol>`;
+  m.innerHTML=`<section class="hero"><span class="code">ARSIP · ACR-000 · ${mode==='db'?'TERSINKRON':'LOKAL'}</span><h2><span>Arsip</span>Accurant</h2>
+  <p>Catatan dari balik kabut: karakter, tempat, sejarah, dan istilah dunia Accurant, tersusun dalam folder berkode.</p>
+  <div class="stats"><div><b>${all.length}</b><span>entri</span></div><div><b>${Object.keys(F).length}</b><span>folder</span></div><div><b>${all.filter(e=>e.status==='rahasia').length}</b><span>rahasia</span></div><div><b>${seals}</b><span>tersegel</span></div></div></section>`+
+  sheet(!Object.keys(F).length?`<div class="empty"><p>Arsip masih kosong. Mulai dengan struktur folder awal atau buat folder sendiri.</p><button class="pri" data-act="seed">Buat struktur awal</button></div>`:
+   how+'<div class="sec">Terakhir diubah</div>'+(rec.length?'<div class="grid">'+rec.map(card).join('')+'</div>':'<div class="empty">Belum ada entri. Tekan “+ Entri”.</div>'));
+}
+
+/* ---------- history view ---------- */
+function diffLines(a,b){
+  a=(a||'').split('\n');b=(b||'').split('\n');const n=a.length,mm=b.length;if(n*mm>300000)return null;
+  const L=Array.from({length:n+1},()=>new Uint16Array(mm+1));
+  for(let i=n-1;i>=0;i--)for(let j=mm-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const o=[];let i=0,j=0;
+  while(i<n&&j<mm){if(a[i]===b[j]){o.push([0,a[i]]);i++;j++}else if(L[i+1][j]>=L[i][j+1])o.push([-1,a[i++]]);else o.push([1,b[j++]])}
+  while(i<n)o.push([-1,a[i++]]);while(j<mm)o.push([1,b[j++]]);return o;
+}
+function changes(p,v){
+  if(!p)return['Versi pertama yang tercatat.'];
+  const c=[],fname=id=>F[id]?.name||'(folder terhapus)';
+  if(p.title!==v.title)c.push(`Judul: <b>${esc(p.title)}</b> → <b>${esc(v.title)}</b>`);
+  if(p.status!==v.status)c.push(`Status: <b>${esc(p.status)}</b> → <b>${esc(v.status)}</b>`);
+  if(p.folder!==v.folder)c.push(`Folder: <b>${esc(fname(p.folder))}</b> → <b>${esc(fname(v.folder))}</b>`);
+  if(JSON.stringify(p.tags)!==JSON.stringify(v.tags))c.push(`Tag: <b>${esc((p.tags||[]).join(', ')||'—')}</b> → <b>${esc((v.tags||[]).join(', ')||'—')}</b>`);
+  if(JSON.stringify(p.fields)!==JSON.stringify(v.fields))c.push('Panel info diubah.');
+  if(!!p.deleted!==!!v.deleted)c.push(v.deleted?'Dipindah ke Sampah.':'Dipulihkan dari Sampah.');
+  if(p.body!==v.body)c.push('Isi tulisan diubah.');
+  return c.length?c:['Tidak ada perubahan isi.'];
+}
+function renderHist(m){
+  const e=E[cur.id];
+  if(isHidden(e.folder)){m.innerHTML=sheet(crumb(e.folder)+vault(e.folder,'Riwayat entri ini'));return}
+  let vs=revsOf(e.id);
+  if(!vs.length)vs=[{...snap(e,'versi saat ini'),id:'_now',at:e.updated}];
+  const sel=vs.find(v=>v.id===cur.rev)||vs[vs.length-1],idx=vs.indexOf(sel),prev=vs[idx-1],isNow=idx===vs.length-1,lk=isLocked(e.folder);
+  let pane;
+  if(cur.tab==='diff'){
+    const d=diffLines(prev?prev.body:'',sel.body);
+    pane=d?`<div class="diff">${d.map(([t,s])=>`<div class="${t>0?'add':t<0?'del':'same'}">${esc(s)||' '}</div>`).join('')}</div>`:'<p class="hint">Teks terlalu panjang untuk dibandingkan. Lihat tab Isi.</p>';
+  }else pane=`<div class="body">${body(sel.body)}</div>`;
+  m.innerHTML=sheet(crumb(e.folder)+(lk?sealBar(e.folder,'Riwayat ini'):'')+`<div class="top"><div><span class="code">${esc(e.code)} · RIWAYAT</span><h2>${esc(e.title)}</h2></div><div class="acts"><a class="btn" href="#e-${esc(e.id)}">← Kembali ke entri</a></div></div>
+  <p class="hint" style="margin:-8px 0 18px">Riwayat tidak bisa dihapus atau ditimpa. Memulihkan versi lama akan membuat versi baru, jadi versi yang sekarang tetap tersimpan.</p>
+  <div class="hist"><div class="vlist">${[...vs].reverse().map((v,i)=>`<button class="v${v===sel?' on':''}" data-rev="${esc(v.id)}">${i===0?'<span class="now">TERBARU</span>':''}<b>${esc(v.note||'disunting')}</b><small>${fmt(v.at)}</small></button>`).join('')}</div>
+  <div><h3 style="font-size:24px;margin-bottom:4px">${esc(sel.title)} ${stBadge(sel.status)}</h3><p class="hint" style="margin-bottom:12px">Versi ${idx+1} dari ${vs.length} · ${fmt(sel.at)}</p>
+  <ul class="chg">${changes(prev,sel).map(c=>`<li>${c}</li>`).join('')}</ul>
+  <div class="tabs"><button class="${cur.tab==='diff'?'on':''}" data-tab="diff">Perbandingan</button><button class="${cur.tab==='full'?'on':''}" data-tab="full">Isi versi ini</button>${!isNow&&!lk&&!e.deleted&&sel.id!=='_now'?`<button class="pri" data-act="restoreV" data-rid="${esc(sel.id)}" style="margin-left:auto">${IC.hist} Pulihkan versi ini</button>`:''}</div>
+  ${pane}</div></div>`);
+}
+
+/* ---------- trash ---------- */
+function renderTrash(m){
+  const t=Object.values(E).filter(e=>e.deleted&&!isHidden(e.folder)).sort((a,b)=>b.deleted-a.deleted);
+  m.innerHTML=sheet(`<div class="top"><div><span class="code">ARSIP · SAMPAH</span><h2>Sampah</h2></div></div><p class="hint" style="margin:-8px 0 18px">Entri yang dihapus disimpan di sini lengkap dengan riwayatnya sampai kamu memulihkan atau menghapusnya selamanya.</p>`+
+  (t.length?'<div class="rows">'+t.map(e=>{const lk=isLocked(e.folder);return `<div class="trow"><div><span class="code">${esc(e.code)}</span><h3>${esc(e.title)}</h3><small>Dihapus ${fmt(e.deleted)} · dari ${esc(F[e.folder]?.name||'folder yang sudah dihapus')}</small></div><div class="acts">${lk?`<span class="stamp">${IC.lock} Tersegel</span>`:''}<a class="btn" href="#r-${esc(e.id)}">${IC.hist} Riwayat</a><button class="pri" data-act="restore" data-eid="${esc(e.id)}" ${lk?'disabled':''}>Pulihkan</button><button class="bad" data-act="purge" data-eid="${esc(e.id)}" ${lk?'disabled':''}>Hapus selamanya</button></div></div>`}).join('')+'</div>':'<div class="empty">Sampah kosong.</div>'));
+}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg'),frm=$('#frm');let onOk=null,busy=false;
+function open(html,ok){frm.innerHTML=html;onOk=ok;dlg.showModal();frm.querySelector('input:not([type=checkbox]),textarea')?.focus()}
+frm.addEventListener('submit',async e=>{e.preventDefault();if(!onOk){dlg.close();return}if(busy)return;busy=true;
+  const sb=frm.querySelector('button.pri,button.seal');if(sb)sb.disabled=true;
+  try{const r=await onOk();if(r!==false)dlg.close()}finally{busy=false;if(sb)sb.disabled=false}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+const say=(t,h='Info')=>open(`<h3>${esc(h)}</h3><p>${t}</p><div class="btns"><button type="button" class="pri" data-close>Oke</button></div>`,null);
+function folderOpts(sel,skip){const o=[];const walk=(p,d)=>kids(p).forEach(f=>{if(skip&&isDesc(f.id,skip))return;const lk=isLocked(f.id);o.push(`<option value="${esc(f.id)}"${f.id===sel?' selected':''}${lk?' disabled':''}>${'— '.repeat(d)}${esc(f.name)} (${esc(f.code)})${lk?' 🔒':''}</option>`);if(!isHidden(f.id))walk(f.id,d+1)});walk('',0);return o.join('')}
+const firstOpen=()=>{const w=p=>{for(const f of kids(p)){if(!isLocked(f.id))return f.id;const r=w(f.id);if(r)return r}return null};return w('')};
+function folderDlg(parent,f){
+  if(parent&&isLocked(parent))return denied();
+  open(`<h3>${f?'Ubah folder':'Folder baru'}</h3><label>Nama folder<input id="fn" required value="${esc(f?.name||'')}"></label>
+  <label>Di dalam<select id="fp"><option value=""${(f?f.parent:parent)?'':' selected'}>(akar arsip)</option>${folderOpts(f?f.parent:parent,f?.id)}</select></label>
+  <p class="hint">Kode arsip dibuat otomatis dan tidak berubah saat folder dipindah.</p><div class="btns"><button type="button" data-close>Batal</button><button class="pri">Simpan</button></div>`,async()=>{
+    const name=$('#fn').value.trim(),p=$('#fp').value;if(!name)return false;
+    if(f){if(p&&isDesc(p,f.id))return false;return put('folders',{...f,name,parent:p})}
+    const id=uid();if(await put('folders',{id,name,parent:p,code:fCode(p,name),created:Date.now()}))go('f-'+id);
+  });
+}
+function kvRow(k='',v=''){return `<div class="kv"><input placeholder="Label (mis. Umur)" value="${esc(k)}"><input placeholder="Isi" value="${esc(v)}"><button type="button" data-rm aria-label="Hapus baris">×</button></div>`}
+function entryDlg(e,folder,title){
+  if(!Object.keys(F).length){folderDlg('');return}
+  if(e&&isLocked(e.folder))return denied();
+  let fo0=e?e.folder:folder&&!isLocked(folder)?folder:firstOpen();
+  if(!fo0)return say('Semua folder sedang tersegel. Buka salah satu segel atau buat folder baru dulu.','Tidak ada folder terbuka');
+  const d=e||{title:title||'',folder:fo0,status:'draf',fields:[['Jenis',''],['Asal','']],body:'',tags:[]};
+  open(`<h3>${e?'Sunting entri':'Entri baru'}</h3>
+  <div class="row"><label>Judul<input id="et" required value="${esc(d.title)}"></label><label>Folder<select id="ef">${folderOpts(d.folder)}</select></label><label>Status<select id="es">${['draf','final','rahasia'].map(s=>`<option${s===d.status?' selected':''}>${s}</option>`).join('')}</select></label></div>
+  <div><label>Panel info</label><div id="kvs">${(d.fields||[]).map(f=>kvRow(f[0],f[1])).join('')}</div><button type="button" id="addkv">+ Baris</button></div>
+  <label>Isi<textarea id="eb" placeholder="== Latar Belakang ==&#10;Tulis di sini. Tautkan entri lain dengan [[Nama Entri]].&#10;- poin pakai tanda minus">${esc(d.body)}</textarea></label>
+  <p class="hint">== Judul Bagian == membuat subjudul · [[Nama]] menautkan entri · - membuat daftar</p>
+  <label>Tag (pisahkan dengan koma)<input id="eg" value="${esc((d.tags||[]).join(', '))}"></label>
+  <div class="btns"><button type="button" data-close>Batal</button><button class="pri">Simpan</button></div>`,async()=>{
+    const t=$('#et').value.trim(),fo=$('#ef').value;if(!t||!fo)return false;
+    const fields=[...frm.querySelectorAll('.kv')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(f=>f[0]||f[1]);
+    const id=e?.id||uid(),code=e&&e.folder===fo?e.code:eCode(fo);
+    const obj={...(e||{}),id,title:t,folder:fo,status:$('#es').value,fields,body:$('#eb').value,tags:$('#eg').value.split(',').map(s=>s.trim()).filter(Boolean),code,updated:Date.now(),deleted:null};
+    if(await saveEntry(obj,e?(e.folder!==fo?'dipindah & disunting':'disunting'):'dibuat'))go('e-'+id);
+  });
+}
+frm.addEventListener('click',e=>{if(e.target.id==='addkv')$('#kvs').insertAdjacentHTML('beforeend',kvRow());if(e.target.hasAttribute('data-rm'))e.target.parentElement.remove()});
+function confirmDlg(msg,ok,label='Hapus'){open(`<h3>Yakin?</h3><p>${esc(msg)}</p><div class="btns"><button type="button" data-close>Batal</button><button class="pri">${esc(label)}</button></div>`,ok)}
+function seed(){
+  ['Karakter','Lokasi','Faksi & Organisasi','Sejarah & Kronologi','Benda & Artefak','Istilah & Bahasa'].forEach((n,i)=>{const id=uid()+i;put('folders',{id,name:n,parent:'',code:fCode('',n),created:Date.now()+i})});
+}
+
+/* seal dialogs */
+function lockDlg(f){
+  if(!canCrypto())return say('Browser ini tidak mendukung penguncian. Buka arsip lewat https atau browser yang lebih baru.','Tidak bisa menyegel');
+  open(`<h3>${IC.lock} Segel “${esc(f.name)}”</h3>
+  <p class="hint">Setelah disegel, tidak ada yang bisa menghapus, mengganti nama, memindahkan, menambah, atau menyunting apa pun di dalamnya: subfolder, entri, maupun riwayatnya.</p>
+  <label>Kata sandi (minimal 4 karakter)<input id="p1" type="password" minlength="4" required autocomplete="new-password"></label>
+  <label>Ulangi kata sandi<input id="p2" type="password" required autocomplete="new-password"></label>
+  <label class="chk"><input type="checkbox" id="ph"> Sembunyikan juga isinya (perlu kata sandi untuk membaca)</label>
+  <p class="warn">Kata sandi tidak bisa dipulihkan. Kalau lupa, folder ini tidak bisa dibuka lagi.</p>
+  <p class="err" id="perr"></p>
+  <div class="btns"><button type="button" data-close>Batal</button><button class="seal">${IC.lock} Segel sekarang</button></div>`,async()=>{
+    const a=$('#p1').value,b=$('#p2').value;
+    if(a.length<4){$('#perr').textContent='Kata sandi minimal 4 karakter.';return false}
+    if(a!==b){$('#perr').textContent='Kedua kata sandi tidak sama.';return false}
+    const lock=await makeLock(a,$('#ph').checked);
+    unlocked.delete(f.id);
+    if(await put('folders',{...F[f.id],lock}))toast('🔒 Folder disegel.');
+  });
+}
+function unlockDlg(fid){
+  const f=F[fid];if(!f?.lock)return;
+  if(!canCrypto())return say('Browser ini tidak mendukung penguncian. Buka arsip lewat https.','Tidak bisa membuka');
+  open(`<h3>${IC.open} Buka segel “${esc(f.name)}”</h3><p class="hint">Segel terbuka hanya untuk sesi ini. Segel menutup lagi saat halaman dimuat ulang, saat kamu menekan Kunci lagi, atau setelah 15 menit tanpa aktivitas.</p>
+  <label>Kata sandi<input id="pw" type="password" required autocomplete="current-password"></label><p class="err" id="perr"></p>
+  <div class="btns"><button type="button" data-close>Batal</button><button class="seal">Buka</button></div>`,async()=>{
+    const fl=fails[fid]||(fails[fid]={n:0,until:0});
+    if(Date.now()<fl.until){$('#perr').textContent=`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((fl.until-Date.now())/1000)} detik.`;return false}
+    if(!await checkPw(f,$('#pw').value)){fl.n++;if(fl.n>=5){fl.until=Date.now()+30e3*Math.pow(2,Math.min(fl.n-5,5))}
+      $('#perr').textContent='Kata sandi salah.';$('#pw').select();return false}
+    fl.n=0;unlocked.add(fid);render();toast('Segel dibuka untuk sesi ini.');
+  });
+}
+function chgLockDlg(f){
+  open(`<h3>Ubah kata sandi “${esc(f.name)}”</h3>
+  <label>Kata sandi lama<input id="p0" type="password" required autocomplete="current-password"></label>
+  <label>Kata sandi baru (minimal 4 karakter)<input id="p1" type="password" required autocomplete="new-password"></label>
+  <label>Ulangi kata sandi baru<input id="p2" type="password" required autocomplete="new-password"></label>
+  <label class="chk"><input type="checkbox" id="ph"${f.lock.hide?' checked':''}> Sembunyikan juga isinya</label><p class="err" id="perr"></p>
+  <div class="btns"><button type="button" data-close>Batal</button><button class="seal">Simpan</button></div>`,async()=>{
+    if(!await checkPw(f,$('#p0').value)){$('#perr').textContent='Kata sandi lama salah.';return false}
+    const a=$('#p1').value;if(a.length<4){$('#perr').textContent='Kata sandi baru minimal 4 karakter.';return false}
+    if(a!==$('#p2').value){$('#perr').textContent='Kata sandi baru tidak sama.';return false}
+    if(await put('folders',{...F[f.id],lock:await makeLock(a,$('#ph').checked)}))toast('Kata sandi diubah.');
+  });
+}
+function rmLockDlg(f){
+  open(`<h3>Lepas segel “${esc(f.name)}”</h3><p class="hint">Folder ini akan terbuka untuk siapa saja yang memakai arsip ini. Masukkan kata sandi untuk memastikan.</p>
+  <label>Kata sandi<input id="pw" type="password" required autocomplete="current-password"></label><p class="err" id="perr"></p>
+  <div class="btns"><button type="button" data-close>Batal</button><button class="bad">Lepas segel</button></div>`,async()=>{
+    if(!await checkPw(f,$('#pw').value)){$('#perr').textContent='Kata sandi salah.';return false}
+    if(await put('folders',{...F[f.id],lock:null})){unlocked.delete(f.id);toast('Segel dilepas.')}
+  });
+}
+
+/* ---------- backup ---------- */
+function exportData(){
+  const hidden=Object.values(E).filter(e=>isHidden(e.folder));
+  const hidIds=new Set(hidden.map(e=>e.id));
+  const data={app:'arsip-accurant',version:2,exported:new Date().toISOString(),F,E:Object.fromEntries(Object.entries(E).filter(([k])=>!hidIds.has(k))),R:Object.fromEntries(Object.entries(R).filter(([,r])=>!hidIds.has(r.entry)))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+  a.download='arsip-accurant-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  if(hidden.length)say(`Cadangan diunduh. ${hidden.length} entri di folder yang tersegel dan disembunyikan tidak ikut. Buka segelnya dulu kalau ingin mencadangkan semuanya.`,'Cadangan diunduh');
+  else toast('Cadangan diunduh.');
+}
+async function importData(file){
+  let d;try{d=JSON.parse(await file.text())}catch(e){return say('Berkas ini bukan cadangan Arsip Accurant yang valid.','Gagal memulihkan')}
+  if(!d||typeof d!=='object'||!d.F||!d.E)return say('Berkas ini bukan cadangan Arsip Accurant yang valid.','Gagal memulihkan');
+  let add=0,skip=0;
+  const order=Object.values(d.F).sort((a,b)=>path(a.id).length-path(b.id).length||a.created-b.created);
+  for(const f of order){if(F[f.id]||(f.parent&&isLocked(f.parent))){skip++;continue}F[f.id]=f;if(db){try{await db.doc('folders/'+f.id).set(f)}catch(e){}}add++}
+  for(const e of Object.values(d.E)){if(E[e.id]||isLocked(e.folder)){skip++;continue}E[e.id]=e;if(db){try{await db.doc('entries/'+e.id).set(e)}catch(x){}}add++}
+  for(const r of Object.values(d.R||{})){if(R[r.id]||isLocked(E[r.entry]?.folder)){skip++;continue}R[r.id]=r;if(db){try{await db.doc('revisions/'+r.id).set(r)}catch(x){}}add++}
+  if(!db)lsSave();render();
+  say(`${add} item ditambahkan. ${skip} item dilewati karena sudah ada atau berada di folder tersegel. Data yang sudah ada tidak pernah ditimpa.`,'Cadangan dipulihkan');
+}
+
+/* ---------- events ---------- */
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash.slice(1);q='';$('#q').value='';
+  cur=h.startsWith('e-')?{view:'entry',id:h.slice(2)}:h.startsWith('f-')?{view:'folder',id:h.slice(2)}:h.startsWith('r-')?{view:'rev',id:h.slice(2),rev:null,tab:'diff'}:h==='sampah'?{view:'trash',id:null}:{view:'home',id:null};
+  $('#side').classList.remove('open');render();scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+$('#menu').addEventListener('click',()=>$('#side').classList.add('open'));
+$('#close').addEventListener('click',()=>$('#side').classList.remove('open'));
+$('#trashLink').addEventListener('click',()=>$('#side').classList.remove('open'));
+$('#newF').addEventListener('click',()=>{$('#side').classList.remove('open');folderDlg(cur.view==='folder'&&!isLocked(cur.id)?cur.id:'')});
+$('#newE').addEventListener('click',()=>{$('#side').classList.remove('open');entryDlg(null,cur.view==='folder'?cur.id:E[cur.id]?.folder)});
+$('#exp').addEventListener('click',exportData);
+$('#imp').addEventListener('click',()=>$('#impf').click());
+$('#impf').addEventListener('change',e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''});
+$('#tree').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)go('f-'+f.dataset.f)});
+$('#tree').addEventListener('keydown',e=>{const f=e.target.closest('[data-f]');if(f&&e.key==='Enter')go('f-'+f.dataset.f)});
+$('#main').addEventListener('click',e=>{
+  const n=e.target.closest('[data-new]');if(n){e.preventDefault();entryDlg(null,E[cur.id]?.folder,n.dataset.new);return}
+  const t=e.target.closest('[data-tag]');if(t){q=t.dataset.tag;$('#q').value=q;render();return}
+  const rv=e.target.closest('[data-rev]');if(rv){cur.rev=rv.dataset.rev;render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){cur.tab=tb.dataset.tab;render();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,ent=E[cur.id],fol=F[cur.id];
+  if(a==='seed')seed();
+  if(a==='unlock')unlockDlg(b.dataset.fid);
+  if(a==='edit')entryDlg(ent);
+  if(a==='delE'){if(isLocked(ent.folder))return denied();confirmDlg(`Entri “${ent.title}” akan dipindah ke Sampah. Kamu masih bisa memulihkannya beserta riwayatnya.`,async()=>{if(await saveEntry({...ent,deleted:Date.now(),updated:Date.now()},'dipindah ke sampah'))go('f-'+ent.folder)},'Pindah ke Sampah')}
+  if(a==='restore'){
+    const x=E[b.dataset.eid];if(!x)return;
+    if(F[x.folder]){if(isLocked(x.folder))return denied();saveEntry({...x,deleted:null,updated:Date.now()},'dipulihkan dari sampah').then(ok=>ok&&go('e-'+x.id));return}
+    const first=firstOpen();if(!first)return say('Tidak ada folder terbuka untuk menampung entri ini.','Tidak bisa memulihkan');
+    open(`<h3>Pulihkan “${esc(x.title)}”</h3><p class="hint">Folder asalnya sudah dihapus. Pilih folder baru.</p><label>Folder<select id="rf">${folderOpts(first)}</select></label><div class="btns"><button type="button" data-close>Batal</button><button class="pri">Pulihkan</button></div>`,async()=>{
+      const fo=$('#rf').value;if(!fo)return false;if(await saveEntry({...x,folder:fo,code:eCode(fo),deleted:null,updated:Date.now()},'dipulihkan dari sampah'))go('e-'+x.id)});
+  }
+  if(a==='purge'){
+    const x=E[b.dataset.eid];if(!x||isLocked(x.folder))return denied();
+    open(`<h3>Hapus selamanya?</h3><p>Entri <b>${esc(x.title)}</b> dan seluruh riwayatnya (${revsOf(x.id).length} versi) akan hilang permanen dan tidak bisa dipulihkan.</p><label>Ketik <b>HAPUS</b> untuk memastikan<input id="cf" autocomplete="off"></label><p class="err" id="perr"></p><div class="btns"><button type="button" data-close>Batal</button><button class="bad">Hapus selamanya</button></div>`,async()=>{
+      if($('#cf').value.trim().toUpperCase()!=='HAPUS'){$('#perr').textContent='Ketik HAPUS untuk melanjutkan.';return false}
+      for(const r of revsOf(x.id))await del('revisions',r.id);await del('entries',x.id);toast('Entri dihapus selamanya.');
+    });
+  }
+  if(a==='restoreV'){
+    const v=R[b.dataset.rid];if(!v||!ent||isLocked(ent.folder))return denied();
+    confirmDlg(`Isi entri akan dikembalikan ke versi ${fmt(v.at)}. Versi sekarang tetap tersimpan di riwayat.`,async()=>{
+      const fo=F[v.folder]&&!isLocked(v.folder)?v.folder:ent.folder;
+      if(await saveEntry({...ent,title:v.title,folder:fo,status:v.status,fields:v.fields,body:v.body,tags:v.tags,code:fo===ent.folder?ent.code:eCode(fo),updated:Date.now()},'dipulihkan dari versi '+fmt(v.at))){cur.rev=null;render();toast('Versi dipulihkan.')}
+    },'Pulihkan');
+  }
+  if(!fol)return;
+  if(a==='subF')folderDlg(fol.id);
+  if(a==='renF')folderDlg(null,fol);
+  if(a==='newEhere')entryDlg(null,fol.id);
+  if(a==='lock')lockDlg(fol);
+  if(a==='relock'){unlocked.delete(fol.id);render();toast('🔒 Segel ditutup lagi.')}
+  if(a==='chgLock')chgLockDlg(fol);
+  if(a==='rmLock')rmLockDlg(fol);
+  if(a==='delF'){
+    if(isLocked(fol.id))return denied();
+    if(kids(fol.id).length||inF(fol.id).length)return say(`Pindahkan atau hapus dulu isinya (${countAll(fol.id)} entri, ${kids(fol.id).length} subfolder).`,'Folder belum kosong');
+    confirmDlg(`Folder “${fol.name}” akan dihapus. Entri di Sampah yang berasal dari folder ini tetap bisa dipulihkan ke folder lain.`,async()=>{if(await del('folders',fol.id))go(fol.parent?'f-'+fol.parent:'home')});
+  }
+});
+
+/* ---------- embers ---------- */
+(()=>{const c=$('#embers');if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.remove();return}
+  const x=c.getContext('2d');let W=0,H=0,d=1,P=[];const N=innerWidth<700?16:30;
+  const size=()=>{d=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*d;H=c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'};
+  const spawn=init=>({x:Math.random()*W,y:init?Math.random()*H:H+10*d,r:(Math.random()*1.4+.5)*d,vy:-(Math.random()*.4+.15)*d,vx:(Math.random()-.5)*.15*d,a:Math.random()*.5+.35,t:Math.random()*6.28});
+  size();addEventListener('resize',size);for(let i=0;i<N;i++)P.push(spawn(1));
+  const tick=()=>{if(!document.hidden){x.clearRect(0,0,W,H);for(const p of P){p.t+=.02;p.x+=p.vx+Math.sin(p.t)*.25*d;p.y+=p.vy;if(p.y<-10*d)Object.assign(p,spawn(0));
+    const al=p.a*(.55+.45*Math.sin(p.t*3))*Math.min(1,p.y/H*1.4);x.beginPath();x.fillStyle=`rgba(255,${160+(p.r*20|0)},80,${al})`;x.shadowColor='rgba(255,140,50,.9)';x.shadowBlur=6*p.r;x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}
+    requestAnimationFrame(tick)};tick()})();
+
+/* ---------- boot ---------- */
+lsLoad();route();
+const timer=setTimeout(()=>{if(mode!=='db')sync('● tersimpan di perangkat ini')},10000);
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);sync('● tersimpan di perangkat ini');return}
+  const seen={};
+  const sub=kind=>db.collection(kind).onSnapshot(s=>{
+    if(s.metadata?.fromCache&&!s.docs.length)return;
+    const o={};s.docs.forEach(d=>o[d.id]=d.data());if(kind==='folders')F=o;else if(kind==='entries')E=o;else R=o;
+    seen[kind]=1;if(seen.folders&&seen.entries&&mode!=='db'){clearTimeout(timer);mode='db';sync('● tersimpan di akunmu')}
+    render();
+  },()=>sync('⚠ arsip tidak bisa dimuat',1));
+  sub('folders');sub('entries');sub('revisions');
+})();
+}
+</script>
+</body>
+</html>
