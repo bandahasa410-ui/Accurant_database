@@ -693,6 +693,38 @@ $('#main').addEventListener('click',e=>{
   }
 });
 
+/* ---------- data murid akademi (ditambahkan sekali, tidak menimpa) ---------- */
+const SEED='accurant-seed-murid-v1';let seeding=false;
+async function seedMurid(){
+  if(seeding||localStorage.getItem(SEED))return;seeding=true;
+  try{
+    let d;try{const r=await fetch('data/murid-akademi.json',{cache:'no-store'});if(!r.ok)return;d=await r.json()}catch(e){return}
+    let fid=(Object.values(F).find(f=>/^(student|murid)\s+akadem/i.test((f.name||'').trim()))||{}).id;
+    if(!fid&&F[d.folder.id])fid=d.folder.id;
+    if(!fid){
+      const k=Object.values(F).find(f=>!f.parent&&(f.name||'').trim().toLowerCase()==='karakter'),p=k&&!isLocked(k.id)?k.id:'';
+      if(!await put('folders',{id:d.folder.id,name:d.folder.name,parent:p,code:fCode(p,d.folder.name),created:Date.now()}))return;
+      fid=d.folder.id;
+    }
+    if(isLocked(fid))return;
+    const have=new Map(live().filter(e=>e.folder===fid).map(e=>[e.title.trim().toLowerCase(),e]));
+    let add=0;const dup=[];
+    for(const x of d.entries){
+      if(E[x.id])continue;
+      const old=have.get(x.title.trim().toLowerCase());if(old){dup.push([old,x]);continue}
+      if(await saveEntry({...x,folder:fid,code:eCode(fid),updated:Date.now(),deleted:null},'diisi dari data murid'))add++;
+    }
+    localStorage.setItem(SEED,'1');render();
+    const names=dup.map(([o])=>esc(o.title)).join(', ');
+    if(dup.length)open(`<h3>Data murid ditambahkan</h3><p>${add} entri baru masuk ke folder <b>${esc(F[fid].name)}</b>.</p><p>${dup.length} murid sudah punya entri sendiri: <b>${names}</b>. Entri itu tidak ditimpa. Mau data lengkapnya ditambahkan di bawah tulisanmu? Versi lama tetap ada di Riwayat.</p><div class="btns"><button type="button" data-close>Biarkan</button><button class="pri">Tambahkan di bawah</button></div>`,async()=>{
+      for(const [o,x] of dup){if(isLocked(o.folder))continue;const labels=new Set((o.fields||[]).map(f=>(f[0]||'').toLowerCase()));
+        await saveEntry({...o,fields:[...(o.fields||[]),...x.fields.filter(f=>!labels.has(f[0].toLowerCase()))],body:((o.body||'').trim()?o.body.trim()+'\n\n':'')+x.body,tags:[...new Set([...(o.tags||[]),...x.tags])],updated:Date.now()},'ditambah data murid')}
+      toast('Data murid ditambahkan ke entri yang sudah ada.');
+    });
+    else if(add)toast(`${add} entri murid ditambahkan ke folder ${F[fid].name}.`);
+  }finally{seeding=false}
+}
+
 /* ---------- embers ---------- */
 (()=>{const c=$('#embers');if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.remove();return}
   const x=c.getContext('2d');let W=0,H=0,d=1,P=[];const N=innerWidth<700?12:20;
@@ -708,12 +740,12 @@ lsLoad();route();
 const timer=setTimeout(()=>{if(mode!=='db')sync('● tersimpan di perangkat ini')},10000);
 (async()=>{
   try{db=await window.claude?.use?.('db')}catch(e){db=null}
-  if(!db){clearTimeout(timer);sync('● tersimpan di perangkat ini');return}
+  if(!db){clearTimeout(timer);sync('● tersimpan di perangkat ini');seedMurid();return}
   const seen={};
   const sub=kind=>db.collection(kind).onSnapshot(s=>{
     if(s.metadata?.fromCache&&!s.docs.length)return;
     const o={};s.docs.forEach(d=>o[d.id]=d.data());if(kind==='folders')F=o;else if(kind==='entries')E=o;else R=o;
-    seen[kind]=1;if(seen.folders&&seen.entries&&mode!=='db'){clearTimeout(timer);mode='db';sync('● tersimpan di akunmu')}
+    seen[kind]=1;if(seen.folders&&seen.entries&&mode!=='db'){clearTimeout(timer);mode='db';sync('● tersimpan di akunmu');setTimeout(seedMurid,800)}
     render();
   },()=>sync('⚠ arsip tidak bisa dimuat',1));
   sub('folders');sub('entries');sub('revisions');

@@ -1,0 +1,1109 @@
+{
+ "version": 1,
+ "folder": {
+  "id": "murid-akademi",
+  "name": "Murid Akademi"
+ },
+ "entries": [
+  {
+   "id": "murid-aturan-bersama",
+   "title": "Aturan Bersama Murid",
+   "status": "final",
+   "fields": [
+    [
+     "Jenis",
+     "Aturan"
+    ],
+    [
+     "Berlaku",
+     "Semua murid"
+    ]
+   ],
+   "body": "== Tanda sumber ==\n- Tanpa tanda = catatan Bang (ditulis persis)\n- (PDF) = dari PDF Konsep inti Accurant\n- ⚑ = usulan, perlu dicek\n- (asli N) = angka asli catatan Bang sebelum disesuaikan ke skala PDF\n== Skala angka ==\nSemua angka ikut skala PDF: HP rata-rata 480 (cepat 380-420, tahan 550-620), MP rata-rata 300. Teks skill catatan Bang tetap persis, jadi angka di dalam teks itu masih angka asli. Angka baru ada di daftar di bawah tiap skill.\n== Basic attack ==\nSama untuk semua murid: tembakan sihir biasa dari tongkat, tanpa elemen, 11-26 damage. 3 gerakan bergantian (combo), tanpa auto-aim, bantuan bidik kecil saja.\n== MP dan cooldown ==\nSkill pakai MP + cooldown dalam detik. MP pulih otomatis tiap 200 ms.\n- Pulih 6-8 MP per detik.\n- Usulan: tipe cepat dan penyembuh 8, tipe tahan 6, lainnya 7 MP per detik. ⚑\n== Stun ==\nPersen stun = stun poin skill ÷ MP target, tampil sebagai tulisan melayang.\n- Contoh: Angin Nakal Zoeel (104 stun poin) ke Mala (260 MP) = 40%.\n== Skala skill (PDF) ==\n- Skill 1: 30-45 dmg · 20-30 MP · 3-5 dtk\n- Skill 2: 45-65 dmg · 35-45 MP · 6-8 dtk\n- Skill 3: 60-90 dmg · 50-65 MP · 9-12 dtk\n- Skill 4: 120-180 dmg · 100-140 MP · 25-35 dtk\n- Heal: sekitar 60% damage slot yang sama\n- Usulan: shield naik sebanding HP (x2), stun poin sebanding MP. ⚑\n== Tampilan dan gerak ==\nMulus seperti game MOBA HP, lari santai. Di layar cuma angka melayang, tanpa bar yang ramai. Seragam dan tongkat seukuran pensil sama untuk semua murid.\n== Sumber ==\nCatatan karakter Bang (20 Des 2026), PDF Konsep inti Accurant, dan daftar kekuatan Arena v11 untuk atribut yang belum ditulis. Peran tiap murid juga usulan. Angka mengikuti skala PDF sejak 20 Des 2026.",
+   "tags": [
+    "murid",
+    "aturan"
+   ]
+  },
+  {
+   "id": "murid-nowrt",
+   "title": "Nowrt",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Thorn magic"
+    ],
+    [
+     "Peran",
+     "Tahan ⚑"
+    ],
+    [
+     "HP",
+     "550 (asli 260)"
+    ],
+    [
+     "MP",
+     "310 (asli 275)"
+    ],
+    [
+     "Regen MP",
+     "6 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#8a5a7a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nLari berat tapi stabil. Saat cast, tongkat diayun ke bawah seperti menanam. Duri ungu tua kehitaman dengan urat merah redup muncul dari retakan batu.\n== Skill 1 ==\nCatatan asli: kepungan duri kecil \\duri duri kecil mengepung target dengan bentuk lingkaran.\nUsulan: *-36 Hp; target tidak bisa bergerak 0.8 detik (single) >jarak jangkauan 4 meter ⚑\n- Efek: 36 dmg + tertahan 0.8 dtk ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Lingkaran duri kecil tumbuh dari tanah mengitari target, lalu menutup rapat.\n== Skill 2 ==\nCatatan asli: area zona duri\nUsulan: \\Nowrt menancapkan tongkat ke tanah, lantai dipenuhi duri pendek <bertahan 4 detik. *-12 Hp per detik; slowness 30% (all enemy di dalam zona) >area diameter 3 meter ⚑\n- Efek: 48 dmg (4 dtk) + slow 30% ⚑\n- MP: 38 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: diameter 3 m ⚑\n- Animasi: Retakan menyebar dari ujung tongkat, duri pendek mencuat bergelombang.\n== Skill 3 ==\nCatatan asli: penusukan 3 duri dari tanah \\duri berukuran setengah manusia muncul dari bawah menusuk target.\nUsulan: *-22 Hp per duri (total -66 Hp, single); 34 stun poin >jarak jangkauan 4 meter ⚑\n- Efek: 66 dmg + 34 stun poin ⚑\n- MP: 52 ⚑\n- Cooldown: 10 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Tiga duri muncul bergantian dengan jeda singkat, angka melayang tiap tusukan.\n== Skill 4 ==\nCatatan asli: Duri raksasa dari langit\nUsulan: \\bayangan duri raksasa muncul di langit di atas area yang dituju, lalu jatuh menghantam tanah. *-156 Hp (all enemy di area); duri tertancap jadi tembok 3 detik >area diameter 3 meter, jarak 6 meter ⚑\n- Efek: 156 dmg area ⚑\n- MP: 107 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: area 3 m, jarak 6 m ⚑\n- Animasi: Bayangan gelap di lantai membesar, duri jatuh, debu batu dan getaran layar kecil.",
+   "tags": [
+    "murid",
+    "tahan"
+   ]
+  },
+  {
+   "id": "murid-venesa",
+   "title": "Venesa",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "snow magic"
+    ],
+    [
+     "Peran",
+     "Pengendali ⚑"
+    ],
+    [
+     "HP",
+     "465 (asli 225)"
+    ],
+    [
+     "MP",
+     "290 (asli 245)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#cfe0f5"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nGerak ringan seperti menari, jubah berputar saat cast. Salju putih kebiruan dengan serpih kristal berkilau lavender.\n== Skill 1 ==\nUsulan: Bola Salju \\Venesa memadatkan salju di ujung tongkat lalu menembakkannya lurus. *-34 Hp; slowness 15% 1 detik (single) >jarak jangkauan 6 meter ⚑\n- Efek: 34 dmg + slow 15% ⚑\n- MP: 22 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Bola salju kecil terbentuk berputar di ujung tongkat, pecah jadi serpih saat kena.\n== Skill 2 ==\nCatatan asli: Pijakan Salju \\\nUsulan: Venesa menghentakkan kaki, salju tebal menyebar di tanah sekitarnya <bertahan 4 detik. *musuh yang menginjak slowness 35%; Venesa lari 20% lebih cepat di atas salju >diameter 3 meter dari nya ⚑\n- Efek: slow 35% + cepat 20% diri ⚑\n- MP: 38 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: diameter 3 m ⚑\n- Animasi: Salju menyebar melingkar dari kaki Venesa, jejak kaki musuh tertinggal di salju.\n== Skill 3 ==\nCatatan asli: Tarian Salju \\venesa menari sembari mengeluarkan salju berjarak 1 meter dari tongkat nya. *-40 Hp (all enemy)\n- Efek: -64 Hp semua musuh (asli -40)\n- MP: 55 ⚑\n- Cooldown: 10 dtk ⚑\n- Jangkauan: 1 m dari tongkat\n- Animasi: Tiga putaran tari, salju mengikuti ujung tongkat membentuk pita, angka -40 muncul di tiap musuh.\n== Skill 4 ==\nCatatan asli: Penyilauan Kristal Salju \\kristal salju diciptakan dari tongkat venesa, lalu venesa melemparkan nya ke atas, kristal itu pecah dan mengeluarkan cahaya >jarak jangkauan 5 meter. *stun (semua musuh di dalam jangkauan) 2 detik\n- Efek: stun 2 dtk area\n- MP: 113 ⚑\n- Cooldown: 32 dtk ⚑\n- Jangkauan: 5 m\n- Animasi: Kristal naik berputar, layar sedikit memutih saat pecah, tulisan STUN melayang di atas musuh.",
+   "tags": [
+    "murid",
+    "pengendali"
+   ]
+  },
+  {
+   "id": "murid-rumia",
+   "title": "Rumia",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "ice magic"
+    ],
+    [
+     "Peran",
+     "Seimbang ⚑"
+    ],
+    [
+     "HP",
+     "455 (asli 220)"
+    ],
+    [
+     "MP",
+     "305 (asli 270)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#9fd3e8"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTenang, gerak sedikit dan hemat. Es biru pucat bening, napas dingin terlihat saat cast.\n== Skill 1 ==\nCatatan asli: semburan es \\rumia menyemburkan es dari mulut nya >jarak jangkauan 2 meter dari nya. *-10 Hp, blind 0.8 detik (single enemy)\n- Efek: -30 Hp + blind 0.8 dtk (asli -10)\n- MP: 22 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 2 m\n- Animasi: Rumia menarik napas singkat, semburan kabut es pendek berbentuk kerucut.\n== Skill 2 ==\nCatatan asli: penyegaran suasana \\Rumia menyebarkan udara es segar yg hanya bisa dirasakan tim nya >jarak jangkauan 3 meter dari nya. *+\nUsulan: 27 Hp (seluruh tim dalam jangkauan) ⚑\n- Efek: +27 Hp tim ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 3 m\n- Animasi: Angin dingin tipis berputar pelan di sekitar Rumia, serpih es kecil berkilau di bahu teman.\n== Skill 3 ==\nCatatan asli: Pembekuan titik jantung {besar damage, besar cost mana}\nUsulan: \\Rumia menunjuk dada target, kristal es tumbuh dari titik jantung lalu pecah. *-77 Hp; beku 1 detik (single) >jarak jangkauan 4 meter ⚑\n- Efek: 77 dmg + beku 1 dtk ⚑\n- MP: 65 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Titik biru menyala di dada target, kristal tumbuh cepat lalu pecah berhamburan.\n== Skill 4 ==\nCatatan asli: Segel gunung es\nUsulan: \\gunung es kecil naik dari tanah menyegel target di dalamnya. *target tersegel 2.5 detik (tidak bisa gerak, menyerang, atau terkena damage); saat segel pecah -136 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: segel 2.5 dtk + 136 dmg ⚑\n- MP: 113 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Bongkahan es naik membungkus target, retak perlahan, lalu pecah dengan angka -60.",
+   "tags": [
+    "murid",
+    "seimbang"
+   ]
+  },
+  {
+   "id": "murid-zoeel",
+   "title": "Zoeel",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "wind magic"
+    ],
+    [
+     "Peran",
+     "Cepat ⚑"
+    ],
+    [
+     "HP",
+     "420 ⚑"
+    ],
+    [
+     "MP",
+     "295 ⚑"
+    ],
+    [
+     "Regen MP",
+     "8 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#a8e0c8"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nLari paling ringan, jubah selalu tertiup. Angin terlihat sebagai garis putih kehijauan tipis.\n== Skill 1 ==\nCatatan asli: Dinding Topan: shield 60, 2 giliran, diri sendiri. MP 30 (hitung)\n- Efek: shield 120 diri (asli 60)\n- MP: 30\n- Cooldown: 5 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Pusaran angin rapat mengelilingi Zoeel, daun dan debu ikut berputar.\n- Catatan: 2 giliran masih istilah turn-based. Di real-time bisa jadi 2 detik. Shield ikut naik sebanding HP.\n== Skill 2 ==\nCatatan asli: Angin Nakal: 90 stun poin, semua musuh. MP 45 (hitung)\n- Efek: 104 stun poin semua musuh (asli 90)\n- MP: 45\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Hembusan angin berbelok-belok ke semua musuh, jubah mereka tersibak.\n== Skill 3 ==\nCatatan asli: Tusukan Badai: 95 damage, satu musuh. MP 47\n- Efek: 88 dmg satu musuh (asli 95)\n- MP: 51\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Angin dipadatkan jadi tombak tipis di ujung tongkat, ditusukkan lurus.\n== Skill 4 ==\nCatatan asli: Angin Cakar: 113 damage, semua musuh. MP 90\n- Efek: 178 dmg semua musuh (asli 113)\n- MP: 100\n- Cooldown: 30 dtk ⚑\n- Jangkauan: 4 m sekitar Zoeel ⚑\n- Animasi: Tiga goresan angin besar seperti cakar menyapu arena, angka -113 melayang.",
+   "tags": [
+    "murid",
+    "cepat"
+   ]
+  },
+  {
+   "id": "murid-angel",
+   "title": "Angel",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Sakura magic"
+    ],
+    [
+     "Peran",
+     "Penyembuh ⚑"
+    ],
+    [
+     "HP",
+     "470 ⚑"
+    ],
+    [
+     "MP",
+     "310 ⚑"
+    ],
+    [
+     "Regen MP",
+     "8 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#f2b8c6"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nAnggun, langkah ringan. Kelopak sakura merah muda pucat dengan ujung bercahaya lavender.\n== Skill 1 ==\nUsulan: Kelopak Tajam \\Angel mengibaskan tongkat, 5 kelopak sakura melesat seperti pisau. *-8 Hp per kelopak (total -40 Hp, single) >jarak jangkauan 5 meter ⚑\n- Efek: 40 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Kelopak keluar berurutan seperti kipas, berputar saat terbang.\n== Skill 2 ==\nUsulan: Embun Sakura \\kelopak berputar pelan di sekitar satu teman lalu meresap. *+36 Hp (single ally) >jarak jangkauan 4 meter ⚑\n- Efek: +36 Hp ⚑\n- MP: 38 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Kelopak melingkari teman lalu menyerap jadi cahaya merah muda lembut.\n== Skill 3 ==\nUsulan: Tirai Kelopak \\dinding kelopak sakura melingkari Angel dan teman di dekatnya. *shield 60 untuk tiap teman <bertahan 3 detik >jarak jangkauan 3 meter dari nya ⚑\n- Efek: shield 60 tim ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 3 m ⚑\n- Animasi: Kelopak berputar membentuk tabung tipis, rontok saat shield habis.\n== Skill 4 ==\nUsulan: Musim Semi Akademi \\pohon sakura bayangan tumbuh di tengah area, kelopaknya jatuh pelan. *+12 Hp per detik selama 6 detik (all ally di area); -20 Hp per detik (all enemy di area) >area diameter 4 meter ⚑\n- Efek: +72 Hp tim, 120 dmg musuh ⚑\n- MP: 120 ⚑\n- Cooldown: 32 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Pohon tembus pandang tumbuh cepat, kelopak turun pelan, angka hijau dan putih bergantian.",
+   "tags": [
+    "murid",
+    "penyembuh"
+   ]
+  },
+  {
+   "id": "murid-lira",
+   "title": "Lira",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Fire magic"
+    ],
+    [
+     "Peran",
+     "Penyerang ⚑"
+    ],
+    [
+     "HP",
+     "475 (asli 235)"
+    ],
+    [
+     "MP",
+     "295 (asli 255)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#e0874a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nAyunan tongkat menyamping yang tegas. Api oranye redup dengan bara kecil dan sedikit asap, tidak terlalu terang.\n== Skill 1 ==\nUsulan: Percik Bara \\Lira menjentikkan tongkat, tiga percik bara melesat ke depan. *-13 Hp per percik (total -39 Hp, single) >jarak jangkauan 5 meter ⚑\n- Efek: 39 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Tiga titik bara terbang melengkung, padam jadi asap tipis saat kena.\n== Skill 2 ==\nCatatan asli: Kobaran api melingkar \\Api melingkar sebesar diameter 1 meter. *musuh yg di tengah lingkaran api itu -39 Hp, musuh yg di sekitar api -26 Hp\n- Efek: -60 tengah, -40 sekitar (asli -39, -26)\n- MP: 42 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: diameter 1 m, jarak 4 m ⚑\n- Animasi: Cincin api menyala dari tanah, naik sebentar lalu turun jadi bara.\n== Skill 3 ==\nUsulan: Lidah Api \\semburan api lurus keluar dari tongkat seperti cambuk. *-68 Hp (semua musuh di garis) >jarak jangkauan 4 meter ⚑\n- Efek: 68 dmg garis ⚑\n- MP: 55 ⚑\n- Cooldown: 10 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Api memanjang seperti cambuk, ujungnya menyentak lalu mundur.\n== Skill 4 ==\nCatatan asli: Api bakar makhluk penyiksa \\animasi: api muncul dari target, besar lalu menyedang\n*-2 hp per seperempat detik [bertahan 5 detik] ; cost mana : 99 MP\n- Efek: -6 Hp tiap 0.25 dtk, 5 dtk = 120 (asli -2, total 40)\n- MP: 112\n- Cooldown: 28 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Catatan: Di skala PDF totalnya jadi 120, batas bawah skill 4. Angka di teks masih angka asli.",
+   "tags": [
+    "murid",
+    "penyerang"
+   ]
+  },
+  {
+   "id": "murid-quinn",
+   "title": "Quinn",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Chess magic"
+    ],
+    [
+     "Peran",
+     "Pengendali ⚑"
+    ],
+    [
+     "HP",
+     "440 (asli 205)"
+    ],
+    [
+     "MP",
+     "300 (asli 260)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#d8d2c0"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nGerak rapi dan berhitung, seperti memindahkan bidak. Bayangan bidak catur hitam putih dengan garis lavender.\n== Skill 1 ==\nCatatan asli: Italyan's gambit \\animasi : ia melempar bayangan pion kedepan nya jarak 3 meter darinya lalu kuda ke dekat pion yg tadi dilempar nya lalu ia melempar gajah kedepan kirinya. pion *-5 hp, kuda *-8 hp, gajah *-12 hp.\n- Efek: 9 + 14 + 22 = 45 dmg (asli 5 + 8 + 12)\n- MP: 25 ⚑\n- Cooldown: 5 dtk ⚑\n- Jangkauan: 3 m\n== Skill 2 ==\nCatatan asli: Rokade \\animasi : Quinn teleport kebelekang sembari menginggalkan bayangan bidak benteng. Quinn heal *+20 Hp [ownself], bayangan bidak benteng itu 15 Hp (sebagai shield sementara 2 detik [bukan shield utnuk quinn, tetapi tuk siapa saja yg berlindung di balik nya])\n- Efek: +33 Hp diri, benteng 30 Hp 2 dtk (asli +20, 15)\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: teleport 3 m ⚑\n== Skill 3 ==\nCatatan asli: Checkmate \\bayangan bidak mentri, benteng, dan gajah mengepung musuh yg ditargetkan. *-100 Hp (single target)\n- Efek: -90 Hp single (asli -100)\n- MP: 62 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Tiga bidak muncul di tiga sisi target, menutup bersamaan, papan catur samar di lantai.\n== Skill 4 ==\nCatatan asli: Legion Play : domain duel\n*Quinn membawa satu musuh nya dunia papan catur yg di buat Quinn. Disana Ability nya (hanya skill) meningkat x 1,5. Quinn atau lawannya tidak bisa menyerang ke luar (tim mereka) dan yg dari luar tidak bisa menyerang yg di dalam. Domain tidak akan selesai sampai salah satu di antara kedua nya mati.\n- Efek: domain duel, skill x1,5\n- MP: 140 ⚑\n- Cooldown: 35 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Arena memudar, papan catur raksasa naik dari bawah, kamera mendekat ke dua pemain.\n- Catatan: Kalau dua-duanya bertahan terus, domain bisa tidak selesai. Usul: batas 20 detik, lalu keduanya kembali.",
+   "tags": [
+    "murid",
+    "pengendali"
+   ]
+  },
+  {
+   "id": "murid-mala",
+   "title": "Mala",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Trash magic"
+    ],
+    [
+     "Peran",
+     "Pengganggu ⚑"
+    ],
+    [
+     "HP",
+     "445 (asli 210)"
+    ],
+    [
+     "MP",
+     "260 (asli 195)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#8f9a6a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nSantai dan cuek, tongkat sering diputar-putar. Sampah warna kusam, plastik hitam mengilap, lalat kecil.\n== Skill 1 ==\nCatatan asli: Lemparan tong sampah \\Mala dengan tongkat nya melempar tong sampah ke target. *-20 Hp (single)\n- Efek: -40 Hp single (asli -20)\n- MP: 22 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Tong muncul dari lingkaran sihir kecil, terlempar melengkung, isinya berhamburan.\n== Skill 2 ==\nCatatan asli: Semburan aroma sampah \\Mala mengeluarkan semburan udara sampah dari tongkat nya. *-22 Hp (single); tidak bisa heal 5 detik\n- Efek: -47 Hp + tidak bisa heal 5 dtk (asli -22)\n- MP: 38 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: 3 m ⚑\n- Animasi: Kabut hijau kecoklatan menyembur, garis bau bergelombang di atas target.\n== Skill 3 ==\nCatatan asli: Hujan sampah \\hujan sampah di jarak jangkauan 3 meter dari mala. *-15 Hp (all enemy); tidak bisa heal 5 detik\n- Efek: -60 Hp semua musuh + tidak bisa heal (asli -15)\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 3 m\n- Animasi: Kaleng, kertas, dan kulit pisang jatuh dari awan kecil di atas kepala musuh.\n== Skill 4 ==\nCatatan asli: Plastik sampah \\Mala membungkus target pakai kantong plastik hitam besar dengan tongkat nya. *target tersegel, hancur jika terkena 80 damage dari pihak musuh target dan target juga terkena damage selama di bungkus. *-10 Hp per detik selama di bungkus.\n- Efek: segel, pecah di 160 dmg, -20 Hp/dtk (asli 80, -10)\n- MP: 100 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Kantong plastik raksasa melayang, membungkus, lalu terikat sendiri. Robek bertahap saat diserang.",
+   "tags": [
+    "murid",
+    "pengganggu"
+   ]
+  },
+  {
+   "id": "murid-peter",
+   "title": "Peter",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Light magic"
+    ],
+    [
+     "Peran",
+     "Penyembuh ⚑"
+    ],
+    [
+     "HP",
+     "480 (asli 240)"
+    ],
+    [
+     "MP",
+     "320 (asli 290)"
+    ],
+    [
+     "Regen MP",
+     "8 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#f3ead0"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTegak dan rapi. Cahaya putih hangat dengan tepi lavender, tanpa kilau emas berlebih.\n== Skill 1 ==\nCatatan asli: Cercahan cahaya\nUsulan: \\titik-titik cahaya kecil memercik dari tongkat ke depan. *-37 Hp (single) >jarak jangkauan 6 meter ⚑\n- Efek: 37 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Lima titik cahaya kecil melesat beriringan.\n== Skill 2 ==\nCatatan asli: cahaya penghancur\nUsulan: \\sinar putih lurus menembus. *-56 Hp (semua musuh di garis) >jarak jangkauan 6 meter ⚑\n- Efek: 56 dmg garis ⚑\n- MP: 43 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Sinar tipis memanjang, meninggalkan garis bercahaya yang memudar.\n== Skill 3 ==\nCatatan asli: Badai cahaya anugrah\nUsulan: \\badai cahaya turun ke area, lalu Peter memulihkan diri. *-60 Hp (all enemy di area); +34 Hp [ownself] >area diameter 3 meter ⚑\n- Efek: 60 dmg area + 34 Hp diri ⚑\n- MP: 58 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: diameter 3 m ⚑\n- Animasi: Butiran cahaya turun miring seperti hujan, Peter bersinar sebentar.\n== Skill 4 ==\nCatatan asli: Pengabdian cahaya\nUsulan: \\Peter mengangkat tongkat, pilar cahaya turun ke seluruh tim. *+72 Hp (all ally); hapus blind dan slowness >seluruh arena ⚑\n- Efek: +72 Hp tim ⚑\n- MP: 127 ⚑\n- Cooldown: 34 dtk ⚑\n- Jangkauan: seluruh arena ⚑\n- Animasi: Pilar cahaya turun di atas tiap teman, angka hijau melayang.",
+   "tags": [
+    "murid",
+    "penyembuh"
+   ]
+  },
+  {
+   "id": "murid-nicolay",
+   "title": "Nicolay",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Lightning magic"
+    ],
+    [
+     "Peran",
+     "Penyerang ⚑"
+    ],
+    [
+     "HP",
+     "470 (asli 230)"
+    ],
+    [
+     "MP",
+     "295 (asli 255)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#c9b8ff"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nCepat dan tajam, rambut sedikit berdiri saat cast. Petir putih keunguan, percikan pendek.\n== Skill 1 ==\nUsulan: Percikan Listrik \\kilatan kecil meloncat dari ujung tongkat. *-29 Hp (single), merambat -13 Hp ke 1 musuh terdekat >jarak jangkauan 5 meter ⚑\n- Efek: 29 + 13 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Kilat zig-zag pendek, cabang kecil meloncat ke musuh kedua.\n== Skill 2 ==\nCatatan asli: Kilatan penembus\nUsulan: \\kilat lurus menembus semua yang ada di garisnya. *-55 Hp (semua musuh di garis) >jarak jangkauan 7 meter ⚑\n- Efek: 55 dmg garis ⚑\n- MP: 43 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: 7 m ⚑\n- Animasi: Garis petir lurus sekejap, layar berkedip ungu tipis.\n== Skill 3 ==\nCatatan asli: Tekanan dahsyat guruh \\Petir kuat menyambar target. *-65 Hp (single)\n- Efek: -75 Hp single (asli -65)\n- MP: 60 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Awan gelap kecil di atas target, petir tebal turun, retakan di lantai.\n== Skill 4 ==\nCatatan asli: Pekikan guruh\nUsulan: \\Nicolay menghentakkan tongkat ke langit, guruh memekik dan petir menyambar acak 6 kali. *-29 Hp per sambaran, target acak; 46 stun poin tiap kena >area diameter 4 meter ⚑\n- Efek: maks 174 dmg + stun poin ⚑\n- MP: 120 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Langit arena menggelap sebentar, enam sambaran bergantian dengan bunyi guruh.",
+   "tags": [
+    "murid",
+    "penyerang"
+   ]
+  },
+  {
+   "id": "murid-leon",
+   "title": "Leon",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Painting magic ⚑"
+    ],
+    [
+     "Peran",
+     "Pendukung ⚑"
+    ],
+    [
+     "HP",
+     "475 ⚑"
+    ],
+    [
+     "MP",
+     "315 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#e7a77a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nSantai dan artistik, tongkat digerakkan seperti kuas. Garis cat berwarna redup dengan tinta hitam di tepinya.\n== Skill 1 ==\nUsulan: Sapuan Kuas \\tongkat dipakai seperti kuas, garis cat melesat. *-36 Hp; slowness 15% 1 detik (single) >jarak jangkauan 5 meter ⚑\n- Efek: 36 dmg + slow ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Satu sapuan cat melengkung terbang, menempel di target lalu luntur.\n== Skill 2 ==\nCatatan asli: Lukisan dragon lightning\nUsulan: \\Leon melukis naga petir di udara, naga itu terbang lurus. *-58 Hp (semua musuh yang dilewati) >jarak jangkauan 7 meter ⚑\n- Efek: 58 dmg garis ⚑\n- MP: 45 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 7 m ⚑\n- Animasi: Garis cat membentuk naga dalam 0.5 detik, lalu naga hidup dan melesat.\n== Skill 3 ==\nCatatan asli: Lukisan jurang kematian\nUsulan: \\Leon melukis jurang di lantai; musuh yang menginjak terperosok. *-64 Hp; tidak bisa bergerak 1.5 detik (all enemy di area) >area diameter 2 meter ⚑\n- Efek: 64 dmg + tertahan 1.5 dtk ⚑\n- MP: 58 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: diameter 2 m ⚑\n- Animasi: Lukisan lubang gelap di lantai, musuh tenggelam setengah badan.\n== Skill 4 ==\nCatatan asli: Lukisan pembalik damage\nUsulan: \\lingkaran cat melindungi seluruh tim. *semua damage yang masuk dipantulkan ke penyerangnya, sampai 200 damage <bertahan 3 detik >jangkauan 4 meter dari nya ⚑\n- Efek: pantul sampai 200 dmg ⚑\n- MP: 113 ⚑\n- Cooldown: 33 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Bingkai lukisan muncul di sekitar teman, serangan memantul dengan cipratan cat.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Sihir Lukisan).",
+   "tags": [
+    "murid",
+    "pendukung"
+   ]
+  },
+  {
+   "id": "murid-rey",
+   "title": "Rey",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Insect magic ⚑"
+    ],
+    [
+     "Peran",
+     "Pengganggu ⚑"
+    ],
+    [
+     "HP",
+     "465 ⚑"
+    ],
+    [
+     "MP",
+     "300 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#7d6a9c"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nLincah dan gelisah. Serangga hitam mengilap dengan cahaya ungu di sayap.\n== Skill 1 ==\nUsulan: Kumbang Peluru \\tiga kumbang kecil melesat dari tongkat. *-13 Hp per kumbang (total -39 Hp, single) >jarak jangkauan 5 meter ⚑\n- Efek: 39 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Kumbang keluar dari lingkaran kecil di ujung tongkat, terbang berbelok.\n== Skill 2 ==\nCatatan asli: Serangga pelindung\nUsulan: \\kawanan kumbang berputar mengelilingi Rey. *shield 60 <bertahan 3 detik; tiap serangan yang tertahan membalas -7 Hp ke penyerang [ownself] ⚑\n- Efek: shield 60 + balas 7 ⚑\n- MP: 40 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Kawanan kumbang berputar rapat, berhamburan saat shield habis.\n== Skill 3 ==\nUsulan: Jaring Laba-laba \\jaring dilempar dan melebar di tanah. *tidak bisa bergerak 1.5 detik; -60 Hp (all enemy di area) >area diameter 2 meter, jarak 5 meter ⚑\n- Efek: 60 dmg + tertahan 1.5 dtk ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: diameter 2 m ⚑\n- Animasi: Gumpalan putih terbang lalu mekar jadi jaring di lantai.\n== Skill 4 ==\nCatatan asli: amarah tawon\nUsulan: \\sarang tawon bayangan pecah, ratusan tawon mengejar musuh. *-20 Hp per detik selama 6 detik (all enemy); regen MP musuh turun 50% >area diameter 5 meter ⚑\n- Efek: 120 dmg area + regen MP -50% ⚑\n- MP: 113 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: diameter 5 m ⚑\n- Animasi: Sarang retak dan pecah, awan tawon mengikuti tiap musuh.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Pernafasan Serangga).",
+   "tags": [
+    "murid",
+    "pengganggu"
+   ]
+  },
+  {
+   "id": "murid-eric",
+   "title": "Eric",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Leaf magic (Sihir Daun) (PDF)"
+    ],
+    [
+     "Peran",
+     "Cepat ⚑"
+    ],
+    [
+     "HP",
+     "420 ⚑"
+    ],
+    [
+     "MP",
+     "290 ⚑"
+    ],
+    [
+     "Regen MP",
+     "8 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#5fbf6a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nLari ringan dan cepat. Daun hijau dengan urat menyala, tanpa unsur emas.\n== Skill 1 ==\nCatatan asli: Daun Pisau (PDF)\nUsulan: \\daun hijau tajam dengan urat menyala ditembakkan seperti pisau. *-35 Hp (single) >jarak jangkauan 3 meter ⚑\n- Efek: 35 dmg ⚑\n- MP: 20 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 3 m (PDF)\n- Animasi: Satu daun berputar cepat, urat hijau menyala meninggalkan jejak tipis.\n== Skill 2 ==\nCatatan asli: Embun Pagi (heal tipis) (PDF)\nUsulan: \\embun dari daun menetes ke tubuh Eric. *+27 Hp [ownself] ⚑\n- Efek: +27 Hp diri ⚑\n- MP: 35 ⚑\n- Cooldown: 6 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Tetes embun bening jatuh dari daun kecil di atas kepala Eric.\n== Skill 3 ==\nCatatan asli: Datura Metel (racun) (PDF)\nUsulan: \\bunga datura beracun mekar di depan target, menyemburkan serbuk. *-20 Hp, lalu racun -8 Hp per detik selama 6 detik (total -68 Hp); regen MP target turun 30% (single) >jarak jangkauan 3 meter ⚑\n- Efek: 68 dmg racun ⚑\n- MP: 50 ⚑\n- Cooldown: 9 dtk ⚑\n- Jangkauan: 3 m (PDF)\n- Animasi: Bunga terompet putih keunguan mekar, serbuk ungu menempel di target.\n== Skill 4 ==\nCatatan asli: Musim Daun Berguguran (pamungkas) (PDF)\nUsulan: \\badai daun berguguran mengitari Eric, setiap daun menyayat. *-152 Hp (all enemy dalam jangkauan) >jarak jangkauan 3 meter dari nya ⚑\n- Efek: 152 dmg area ⚑\n- MP: 100 ⚑\n- Cooldown: 25 dtk ⚑\n- Jangkauan: 3 m (PDF)\n- Animasi: Ratusan daun berputar mengitari Eric, gugur pelan setelah selesai.\n== Catatan ==\n- Tipe kecepatan: cost kecil, cooldown pendek, jangkauan 3 meter (PDF).\n- Tanpa shield. Daun hijau dengan urat menyala, tanpa unsur emas (PDF).\n- Eric tidak ada di catatan Bang, jadi data dari PDF. Angka disesuaikan ke skala PDF, seperti yang diminta di PDF.",
+   "tags": [
+    "murid",
+    "cepat"
+   ]
+  },
+  {
+   "id": "murid-vincent",
+   "title": "Vincent",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Tin magic"
+    ],
+    [
+     "Peran",
+     "Pengganggu ⚑"
+    ],
+    [
+     "HP",
+     "445 (asli 210)"
+    ],
+    [
+     "MP",
+     "265 (asli 200)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#a9b2bc"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTeliti dan tenang. Timah abu perak meleleh dengan uap panas tipis.\n== Skill 1 ==\nUsulan: Peluru Timah \\butiran timah panas ditembakkan lurus. *-36 Hp (single) >jarak jangkauan 6 meter ⚑\n- Efek: 36 dmg ⚑\n- MP: 22 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Butiran timah berpijar abu kemerahan, berdesis saat kena.\n== Skill 2 ==\nCatatan asli: Becek timah \\Vincent menembakkan sihir nya ke tanah (yg ditujukan) membuat becekan timah panas <bertahan 3 detik. *-10 Hp; slowness 20%\n- Efek: -45 Hp + slow 20%, 3 dtk (asli -10)\n- MP: 38 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Genangan perak mengilap menyebar, uap tipis naik.\n== Skill 3 ==\nCatatan asli: Timah pembuta \\Tembakan dari tongkat Vincent yg tepat mengenai mata musuh. *-30 Hp; blind 3 detik\n- Efek: -60 Hp + blind 3 dtk (asli -30)\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Tembakan kecil yang cepat, kilau perak di wajah target.\n== Skill 4 ==\nCatatan asli: Hujan timah \\Vincent mengarah kan langit yg di tujukan, menurun kan timah panas. >area diameter 2 meter :*-10 Hp per tetesan (total 20 tetesan) target acak di area.\n- Efek: -9 Hp x 20 tetes acak, maks 180 (asli -10)\n- MP: 107 ⚑\n- Cooldown: 32 dtk ⚑\n- Jangkauan: diameter 2 m\n- Animasi: Awan perak kecil, tetesan jatuh satu per satu, tiap tetes memunculkan angka -10.\n- Catatan: Di skala PDF tiap tetes jadi 9, total maksimal 180, batas atas skill 4.",
+   "tags": [
+    "murid",
+    "pengganggu"
+   ]
+  },
+  {
+   "id": "murid-shelly",
+   "title": "Shelly",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Ink magic ⚑"
+    ],
+    [
+     "Peran",
+     "Penyerang ⚑"
+    ],
+    [
+     "HP",
+     "465 ⚑"
+    ],
+    [
+     "MP",
+     "305 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#4a4a6a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nRapi, gerak tongkat seperti menulis. Tinta hitam pekat dengan kilau ungu.\n== Skill 1 ==\nUsulan: Cipratan Tinta \\tinta hitam dicipratkan dari tongkat. *-35 Hp; blind 0.5 detik (single) >jarak jangkauan 5 meter ⚑\n- Efek: 35 dmg + blind 0.5 dtk ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Cipratan melengkung, noda tinta tertinggal di lantai.\n== Skill 2 ==\nUsulan: Kolam Tinta \\kolam tinta di lantai yang licin. *slowness 30%; -11 Hp per detik <bertahan 4 detik (all enemy di kolam) >area diameter 2 meter ⚑\n- Efek: 44 dmg + slow 30% ⚑\n- MP: 40 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: diameter 2 m ⚑\n- Animasi: Tinta menetes dari tongkat lalu menyebar jadi kolam berkilau.\n== Skill 3 ==\nUsulan: Kaligrafi Hitam \\Shelly menulis huruf tinta besar di udara lalu melemparnya. *-69 Hp (single) >jarak jangkauan 6 meter ⚑\n- Efek: 69 dmg ⚑\n- MP: 56 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Huruf tinta tergores cepat di udara, lalu terbang dan pecah di target.\n== Skill 4 ==\nCatatan asli: Tinta permanent \\\nUsulan: tinta menempel permanen di tubuh target dan terus melukai selama Shelly masih hidup. *-6 Hp per detik (single), hilang jika Shelly kalah >jarak jangkauan 5 meter ⚑\n- Efek: -6 Hp/dtk sampai Shelly kalah ⚑\n- MP: 113 ⚑\n- Cooldown: 35 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Noda tinta berbentuk tanda tangan menempel di jubah target, berdenyut ungu.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Pernafasan Tinta).",
+   "tags": [
+    "murid",
+    "penyerang"
+   ]
+  },
+  {
+   "id": "murid-steven",
+   "title": "Steven",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Bamboo magic ⚑"
+    ],
+    [
+     "Peran",
+     "Tahan ⚑"
+    ],
+    [
+     "HP",
+     "580 ⚑"
+    ],
+    [
+     "MP",
+     "295 ⚑"
+    ],
+    [
+     "Regen MP",
+     "6 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#b9c98a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTenang dan kokoh. Bambu hijau kekuningan pucat, dibuat beda dari daun Eric, tanpa emas.\n== Skill 1 ==\nUsulan: Tombak Bambu \\batang bambu runcing ditembakkan lurus. *-37 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 37 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Bambu tumbuh cepat dari ujung tongkat lalu terlepas.\n== Skill 2 ==\nUsulan: Pagar Bambu \\deretan bambu tumbuh di depan Steven. *menahan 80 damage, bertahan 3 detik >lebar 3 meter ⚑\n- Efek: shield 80 ⚑\n- MP: 40 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: lebar 3 m ⚑\n- Animasi: Lima batang bambu naik berderak dari lantai batu.\n== Skill 3 ==\nUsulan: Pegas Bambu \\bambu melengkung di bawah musuh lalu memantul. *-62 Hp; musuh terlempar 2 meter; 46 stun poin (single) >jarak jangkauan 4 meter ⚑\n- Efek: 62 dmg + 46 stun poin ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Bambu menekuk lalu melenting, musuh terangkat sebentar.\n== Skill 4 ==\nUsulan: Hutan Bambu Berderak \\hutan bambu tumbuh rapat di area, batangnya saling menghantam. *-152 Hp (all enemy di area); area jadi penghalang 3 detik >area diameter 4 meter ⚑\n- Efek: 152 dmg area ⚑\n- MP: 113 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Bambu tumbuh bergelombang, saling beradu dengan bunyi kayu.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Pernafasan Bambu).",
+   "tags": [
+    "murid",
+    "tahan"
+   ]
+  },
+  {
+   "id": "murid-lucaria",
+   "title": "Lucaria",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Explosion magic ⚑"
+    ],
+    [
+     "Peran",
+     "Penyerang ⚑"
+    ],
+    [
+     "HP",
+     "450 ⚑"
+    ],
+    [
+     "MP",
+     "305 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#e8935f"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nMeledak-ledak, gerak cepat. Ledakan oranye keunguan dengan asap tipis.\n== Skill 1 ==\nUsulan: Percik Ledak \\bola kecil meletup saat menyentuh target. *-40 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 40 dmg ⚑\n- MP: 25 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Bola kecil berkedip tiga kali lalu meletup.\n== Skill 2 ==\nUsulan: Ranjau Sihir \\tanda sihir dipasang di lantai, meledak saat diinjak <bertahan 10 detik. *-59 Hp (musuh yang menginjak) >diameter 1 meter ⚑\n- Efek: 59 dmg ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: diameter 1 m ⚑\n- Animasi: Lingkaran kecil redup di lantai, menyala terang sebelum meledak.\n== Skill 3 ==\nUsulan: Ledakan Berantai \\tiga ledakan berturut-turut maju ke depan. *-24 Hp per ledakan (total -72 Hp di garis) >jarak jangkauan 6 meter ⚑\n- Efek: 72 dmg garis ⚑\n- MP: 58 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Tiga ledakan maju bergantian, layar bergetar kecil tiap ledakan.\n== Skill 4 ==\nUsulan: Meledak \\Lucaria mengumpulkan sihir lalu meledak di tempat. *-176 Hp (all enemy di area); -32 Hp [ownself] >area diameter 4 meter dari nya ⚑\n- Efek: 176 dmg area, -32 diri ⚑\n- MP: 127 ⚑\n- Cooldown: 33 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Cahaya oranye mengumpul di tubuh Lucaria 1 detik, lalu ledakan bulat besar.\n== Catatan ==\n- Atribut dari Lucario di daftar Arena v11 (Sihir Ledakan). Kalau Lucaria orang lain, atribut ini bisa diganti.",
+   "tags": [
+    "murid",
+    "penyerang"
+   ]
+  },
+  {
+   "id": "murid-jeff",
+   "title": "Jeff",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Water magic ⚑"
+    ],
+    [
+     "Peran",
+     "Seimbang ⚑"
+    ],
+    [
+     "HP",
+     "480 ⚑"
+    ],
+    [
+     "MP",
+     "310 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#6fb3c9"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nGerak mengalir. Air biru kehijauan bening.\n== Skill 1 ==\nUsulan: Peluru Air \\bola air padat ditembakkan. *-36 Hp (single) >jarak jangkauan 6 meter ⚑\n- Efek: 36 dmg ⚑\n- MP: 22 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Bola air bergoyang saat terbang, pecah jadi cipratan.\n== Skill 2 ==\nUsulan: Gelombang Dorong \\gelombang air setinggi lutut menyapu ke depan. *-51 Hp; musuh terdorong 2 meter (semua musuh di depan) >jarak jangkauan 4 meter ⚑\n- Efek: 51 dmg + dorong ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Gelombang naik dari lantai, menyapu, lalu meresap ke batu.\n== Skill 3 ==\nUsulan: Mata Air \\mata air kecil muncul di bawah teman. *+40 Hp (single ally) >jarak jangkauan 5 meter ⚑\n- Efek: +40 Hp ⚑\n- MP: 52 ⚑\n- Cooldown: 10 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Air jernih memancar pelan dari lantai di bawah kaki teman.\n== Skill 4 ==\nUsulan: Air Terjun Jurang \\air terjun turun dari langit seperti air terjun di jurang kota. *-156 Hp (all enemy di area); slowness 30% 2 detik >area diameter 3 meter ⚑\n- Efek: 156 dmg area + slow ⚑\n- MP: 113 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: diameter 3 m ⚑\n- Animasi: Tirai air jatuh deras dari atas, kabut air menyebar ke tepi.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Pernafasan Air).",
+   "tags": [
+    "murid",
+    "seimbang"
+   ]
+  },
+  {
+   "id": "murid-ficarne",
+   "title": "Ficarne",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Shadow magic ⚑"
+    ],
+    [
+     "Peran",
+     "Cepat ⚑"
+    ],
+    [
+     "HP",
+     "380 ⚑"
+    ],
+    [
+     "MP",
+     "295 ⚑"
+    ],
+    [
+     "Regen MP",
+     "8 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#5d4a7a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nSenyap, gerak rendah. Bayangan hitam keunguan, mata menyala ungu tipis saat cast.\n== Skill 1 ==\nUsulan: Sayatan Bayangan \\bayangan Ficarne menyayat dari bawah kaki target. *-40 Hp (single) >jarak jangkauan 4 meter ⚑\n- Efek: 40 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Bayangan di lantai memanjang lalu menyabet ke atas.\n== Skill 2 ==\nUsulan: Langkah Bayangan \\Ficarne tenggelam ke bayangan lalu muncul di belakang target. *-53 Hp (single); teleport >jarak jangkauan 6 meter ⚑\n- Efek: 53 dmg + teleport ⚑\n- MP: 40 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Ficarne tenggelam ke lantai seperti air hitam, muncul di belakang target.\n== Skill 3 ==\nUsulan: Belenggu Bayangan \\tangan bayangan menahan kaki musuh. *tidak bisa bergerak 1.5 detik; -60 Hp; 57 stun poin (single) >jarak jangkauan 5 meter ⚑\n- Efek: 60 dmg + 57 stun poin ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Tangan-tangan hitam merayap naik dari bayangan target.\n== Skill 4 ==\nUsulan: Pasukan Bayangan \\lima bayangan Ficarne muncul dan menyerang bersamaan. *-160 Hp (all enemy); jika musuh tinggal satu, damage x1.5 >area diameter 5 meter ⚑\n- Efek: 160 dmg area ⚑\n- MP: 113 ⚑\n- Cooldown: 32 dtk ⚑\n- Jangkauan: diameter 5 m ⚑\n- Animasi: Lima siluet Ficarne berdiri melingkar, menyerang serentak, lalu larut.\n== Catatan ==\n- Atribut dan nama Pasukan Bayangan dari daftar Arena v11 (Pernafasan Bayangan).",
+   "tags": [
+    "murid",
+    "cepat"
+   ]
+  },
+  {
+   "id": "murid-vlad",
+   "title": "Vlad",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Sand magic ⚑"
+    ],
+    [
+     "Peran",
+     "Tahan ⚑"
+    ],
+    [
+     "HP",
+     "565 ⚑"
+    ],
+    [
+     "MP",
+     "295 ⚑"
+    ],
+    [
+     "Regen MP",
+     "6 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#c9b28a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nBerat, tongkat diayun menyapu. Pasir krem kecoklatan dengan butir halus melayang.\n== Skill 1 ==\nUsulan: Peluru Pasir \\pasir padat ditembakkan seperti peluru. *-35 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 35 dmg ⚑\n- MP: 22 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Pasir memadat di ujung tongkat, butirnya berhamburan saat kena.\n== Skill 2 ==\nCatatan asli: Dinding pasir \\ *menahan 50 damage, bertahan 2 detik\nUsulan: (deskripsi) dinding pasir naik dari tanah di depan Vlad, lebar 3 meter. ⚑\n- Efek: shield 100, 2 dtk (asli 50)\n- MP: 40 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: lebar 3 m ⚑\n- Animasi: Pasir naik bergulung jadi dinding, runtuh jadi debu saat habis.\n== Skill 3 ==\nCatatan asli: Pasir penghisap \\\nUsulan: lantai di bawah target berubah jadi pasir hisap. *tidak bisa bergerak 2 detik; -30 Hp per detik (all enemy di area) >area diameter 2 meter, jarak 5 meter ⚑\n- Efek: 60 dmg + tertahan 2 dtk ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: diameter 2 m ⚑\n- Animasi: Lantai berputar seperti corong, musuh tenggelam sebatas lutut.\n== Skill 4 ==\nCatatan asli: Ledakan Gurun \\\nUsulan: pasir dari seluruh area terkumpul di satu titik lalu meledak. *-156 Hp (all enemy di area); blind 1.5 detik >area diameter 4 meter ⚑\n- Efek: 156 dmg area + blind ⚑\n- MP: 113 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Pasir tersedot ke satu titik lalu meledak jadi badai debu sesaat.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Pernafasan Pasir).",
+   "tags": [
+    "murid",
+    "tahan"
+   ]
+  },
+  {
+   "id": "murid-garan",
+   "title": "Garan",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Gravity magic"
+    ],
+    [
+     "Peran",
+     "Pengendali ⚑"
+    ],
+    [
+     "HP",
+     "485 (asli 245)"
+    ],
+    [
+     "MP",
+     "305 (asli 270)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#8a8fa8"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nBerat dan pelan. Udara di sekitar terlihat bengkok abu keunguan, batu kecil melayang. Dibuat beda dari Loid: Garan menekan, Loid menelan.\n== Skill 1 ==\nCatatan asli: Tumbukan gravitasi\nUsulan: \\bola gravitasi kecil menumbuk target. *-38 Hp; musuh terdorong 1 meter (single) >jarak jangkauan 5 meter ⚑\n- Efek: 38 dmg + dorong ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Bola bening bergetar, membengkokkan udara di jalurnya.\n== Skill 2 ==\nCatatan asli: Tekanan gravitasi\nUsulan: \\gravitasi di area menjadi berat. *slowness 40%; tidak bisa lompat atau dash <bertahan 3 detik (all enemy di area) >area diameter 3 meter ⚑\n- Efek: slow 40% ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: diameter 3 m ⚑\n- Animasi: Lantai retak melingkar, musuh membungkuk menahan berat.\n== Skill 3 ==\nCatatan asli: Perisai gravitasi\nUsulan: \\serangan yang mendekat dibelokkan ke tanah. *menahan 90 damage, bertahan 3 detik [ownself] ⚑\n- Efek: shield 90 ⚑\n- MP: 52 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Proyektil lawan melengkung jatuh ke lantai di dekat Garan.\n== Skill 4 ==\nCatatan asli: Gravitasi kerut\nUsulan: \\gravitasi memeras satu musuh dari segala arah. *-160 Hp (single); tidak bisa bergerak 1 detik >jarak jangkauan 5 meter ⚑\n- Efek: 160 dmg + tertahan 1 dtk ⚑\n- MP: 113 ⚑\n- Cooldown: 30 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Udara di sekitar target mengkerut seperti kain diremas.",
+   "tags": [
+    "murid",
+    "pengendali"
+   ]
+  },
+  {
+   "id": "murid-clefa",
+   "title": "Clefa",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Seal magic ⚑"
+    ],
+    [
+     "Peran",
+     "Pengendali ⚑"
+    ],
+    [
+     "HP",
+     "470 ⚑"
+    ],
+    [
+     "MP",
+     "325 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#b9a3e3"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nAnggun dan presisi. Segel lavender bercahaya dengan huruf rune.\n== Skill 1 ==\nUsulan: Kertas Segel \\kertas segel bercahaya dilempar seperti kartu. *-35 Hp (single) >jarak jangkauan 6 meter ⚑\n- Efek: 35 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Kertas berputar lurus, huruf di atasnya menyala saat menempel.\n== Skill 2 ==\nUsulan: Segel Bisu \\tanda segel menempel di dahi musuh. *tidak bisa memakai skill 2 detik; -45 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: bisu 2 dtk + 45 dmg ⚑\n- MP: 43 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Lingkaran kecil berputar di atas kepala target, tulisan BISU melayang.\n== Skill 3 ==\nUsulan: Rantai Segel \\rantai cahaya keluar dari lingkaran sihir di lantai. *tidak bisa bergerak 1.5 detik; -60 Hp; 57 stun poin (all enemy di area) >area diameter 2 meter ⚑\n- Efek: 60 dmg + 57 stun poin ⚑\n- MP: 58 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: diameter 2 m ⚑\n- Animasi: Rantai bercahaya melilit dari empat arah, lalu putus jadi serpih.\n== Skill 4 ==\nUsulan: Segel Bintang Delapan \\lambang bintang delapan muncul besar di bawah musuh. *skill pamungkas musuh tersegel 6 detik; -144 Hp (all enemy di area) >area diameter 4 meter ⚑\n- Efek: 144 dmg + segel skill 4 ⚑\n- MP: 127 ⚑\n- Cooldown: 34 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Lambang bintang delapan seperti di panji kota menyala di lantai, lalu redup pelan.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Sihir Segel).",
+   "tags": [
+    "murid",
+    "pengendali"
+   ]
+  },
+  {
+   "id": "murid-victor",
+   "title": "Victor",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Dark magic ⚑"
+    ],
+    [
+     "Peran",
+     "Penyerang ⚑"
+    ],
+    [
+     "HP",
+     "470 ⚑"
+    ],
+    [
+     "MP",
+     "330 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#6b2a3a"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nDingin dan berwibawa. Sihir hitam pekat dengan tepi merah marun redup, dibuat beda dari bayangan Ficarne dan black hole Loid.\n== Skill 1 ==\nUsulan: Peluru Hitam \\bola sihir hitam pekat. *-40 Hp (single) >jarak jangkauan 6 meter ⚑\n- Efek: 40 dmg ⚑\n- MP: 25 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 6 m ⚑\n- Animasi: Bola hitam dengan cincin merah tipis, meninggalkan asap gelap.\n== Skill 2 ==\nUsulan: Kutukan Lemah \\asap hitam membungkus musuh. *damage musuh turun 30% selama 4 detik; -45 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 45 dmg + lemah 30% ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Asap hitam melilit tangan target, tongkatnya meredup.\n== Skill 3 ==\nUsulan: Tangan Hitam \\tangan hitam raksasa muncul dari tanah dan meremas. *-73 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 73 dmg ⚑\n- MP: 58 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Tangan raksasa naik, menggenggam, lalu hancur jadi debu hitam.\n== Skill 4 ==\nUsulan: Malam Tanpa Bintang \\arena menjadi gelap total sesaat, lalu sihir hitam meledak dari bayangan musuh. *-164 Hp (all enemy); blind 1 detik >seluruh arena ⚑\n- Efek: 164 dmg semua musuh ⚑\n- MP: 140 ⚑\n- Cooldown: 35 dtk ⚑\n- Jangkauan: seluruh arena ⚑\n- Animasi: Layar menggelap 1 detik, hanya mata Victor yang terlihat, lalu ledakan dari bawah tiap musuh.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Sihir Hitam).",
+   "tags": [
+    "murid",
+    "penyerang"
+   ]
+  },
+  {
+   "id": "murid-emanuel",
+   "title": "Emmanuel",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Star magic"
+    ],
+    [
+     "Peran",
+     "Penyerang ⚑"
+    ],
+    [
+     "HP",
+     "520 (asli 275)"
+    ],
+    [
+     "MP",
+     "335 (asli 320)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#dfe3f5"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTenang, gerak tongkat seperti menunjuk langit. Bintang putih perak dengan kilau lavender.\n== Skill 1 ==\nUsulan: Tombak Cahaya Bintang \\bintang kecil dipetik dari ujung tongkat lalu memanjang jadi tombak. *-38 Hp (semua musuh di garis) >jarak jangkauan 7 meter ⚑\n- Efek: 38 dmg garis ⚑\n- MP: 25 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 7 m ⚑\n- Animasi: Titik bintang memanjang jadi garis cahaya putih kebiruan.\n== Skill 2 ==\nUsulan: Langkah Komet \\Emmanuel melesat seperti komet, meninggalkan jejak cahaya. *-49 Hp (musuh yang dilewati) >dash 5 meter ⚑\n- Efek: 49 dmg + dash ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: dash 5 m ⚑\n- Animasi: Jejak cahaya panjang tertinggal, memudar perlahan.\n== Skill 3 ==\nUsulan: Rasi Pelindung \\titik bintang membentuk rasi di sekitar Emmanuel. *menahan 3 serangan, bertahan 4 detik [ownself] ⚑\n- Efek: tahan 3 serangan ⚑\n- MP: 55 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Tiga bintang terhubung garis tipis, satu padam tiap menahan serangan.\n== Skill 4 ==\nUsulan: Supernova \\bintang terang mengembang di atas area lalu pecah. *-168 Hp (all enemy di area) >area diameter 4 meter, jarak 6 meter ⚑\n- Efek: 168 dmg area ⚑\n- MP: 133 ⚑\n- Cooldown: 34 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Bintang membesar perlahan 1 detik, lalu pecah jadi cincin cahaya.\n== Catatan ==\n- Di catatan Bang tertulis Emmanuel, di PDF Emanuel.",
+   "tags": [
+    "murid",
+    "penyerang"
+   ]
+  },
+  {
+   "id": "murid-dinara",
+   "title": "Dinara",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Flower magic ⚑"
+    ],
+    [
+     "Peran",
+     "Penyembuh ⚑"
+    ],
+    [
+     "HP",
+     "475 ⚑"
+    ],
+    [
+     "MP",
+     "330 ⚑"
+    ],
+    [
+     "Regen MP",
+     "8 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#d9a6d8"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nLembut dan pelan. Bunga putih dan ungu muda.\n== Skill 1 ==\nUsulan: Serbuk Bunga \\serbuk sari berkilau ditiup ke depan. *-34 Hp; slowness 15% 1 detik (single) >jarak jangkauan 5 meter ⚑\n- Efek: 34 dmg + slow ⚑\n- MP: 22 ⚑\n- Cooldown: 3 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Serbuk berkilau melayang seperti debu cahaya.\n== Skill 2 ==\nUsulan: Bunga Pemulih \\setangkai bunga mekar di tangan teman. *+39 Hp (single ally) >jarak jangkauan 5 meter ⚑\n- Efek: +39 Hp ⚑\n- MP: 40 ⚑\n- Cooldown: 7 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Kuncup muncul di tangan teman, mekar, lalu larut jadi cahaya.\n== Skill 3 ==\nUsulan: Taman Kecil \\taman bunga kecil tumbuh di lantai batu. *+8 Hp per detik selama 5 detik (all ally di area) >area diameter 3 meter ⚑\n- Efek: +40 Hp tim (5 dtk) ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: diameter 3 m ⚑\n- Animasi: Bunga kecil tumbuh dari celah batu, bergoyang pelan.\n== Skill 4 ==\nUsulan: Padang Bunga Abadi \\lantai seluruh arena dipenuhi bunga yang mekar bersamaan. *+72 Hp (all ally); hapus racun dan efek tidak bisa heal >seluruh arena ⚑\n- Efek: +72 Hp tim + hapus racun ⚑\n- MP: 127 ⚑\n- Cooldown: 34 dtk ⚑\n- Jangkauan: seluruh arena ⚑\n- Animasi: Gelombang bunga mekar dari kaki Dinara menyebar ke seluruh arena.\n== Catatan ==\n- Atribut diambil dari daftar Arena v11 (Pernafasan Bunga). Skill 4 bisa melawan efek tidak bisa heal milik Mala.",
+   "tags": [
+    "murid",
+    "penyembuh"
+   ]
+  },
+  {
+   "id": "murid-julian",
+   "title": "Julian",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Mirror magic"
+    ],
+    [
+     "Peran",
+     "Pendukung ⚑"
+    ],
+    [
+     "HP",
+     "480 ⚑"
+    ],
+    [
+     "MP",
+     "310 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#c8ccd8"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTenang dan misterius. Kaca perak dengan kilau lavender.\n== Skill 1 ==\nUsulan: Pecahan Cermin \\pecahan kaca tajam ditembakkan. *-37 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 37 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Tiga pecahan kaca berkilau berputar lurus.\n== Skill 2 ==\nCatatan asli: Matahari silau pantulan\nUsulan: \\cermin bulat memantulkan cahaya terang ke arah musuh. *blind 1.5 detik; -45 Hp (semua musuh di depan) >jarak jangkauan 5 meter, lebar 90 derajat ⚑\n- Efek: blind 1.5 dtk + 45 dmg ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Cermin bulat muncul, berputar menghadap musuh, kilatan cahaya putih.\n== Skill 3 ==\nCatatan asli: Bayangan Diri \\julian membuat 1 bayangan replika dirinya. *setiap damage yg mengenai Julian, maka damage di bagi dengan bayangan nya : jika bayangannya ada 1 maka damage dibagi 2, jika bayangannya ada 2 maka damage di bagi 3, hanya berlaku jika damage mengenai Julian asli; bayangannya bertahan 10 detik.\n- Efek: damage dibagi bayangan, 10 dtk\n- MP: 58 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Bayangan tembus pandang keluar dari tubuh Julian dan meniru geraknya.\n== Skill 4 ==\nCatatan asli: Cermin kutukan \\Julian memunculkan cermin oval vertikal di depannya dan terus mengikutinya arah yg tetap; jika julian memunculkan ke arah utara maka cermin nya terus mengarah utara, bukan terus di depan dirinya. *memantulkan semua jenis serangan dengan kemampuan bertahan 400 damage\n- Efek: pantul semua serangan, tahan 800 (asli 400)\n- MP: 127 ⚑\n- Cooldown: 35 dtk ⚑\n- Jangkauan: di depan Julian ⚑\n- Animasi: Cermin oval berbingkai retak muncul, retakan bertambah tiap menahan serangan.\n- Catatan: 800 masih lebih besar dari HP semua murid (380-620), jadi cermin ini hampir tidak tertembus. Mungkin perlu batas waktu, misalnya 6 detik.",
+   "tags": [
+    "murid",
+    "pendukung"
+   ]
+  },
+  {
+   "id": "murid-loid",
+   "title": "Loid",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Black Hole magic (PDF)"
+    ],
+    [
+     "Peran",
+     "Pengendali ⚑"
+    ],
+    [
+     "HP",
+     "490 ⚑"
+    ],
+    [
+     "MP",
+     "335 ⚑"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#3a2a55"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nTenang dan berat, jarang berlari. Hitam pekat dengan cincin cahaya ungu oranye.\n== Skill 1 ==\nUsulan: Titik Gelap \\bola hitam seukuran kelereng ditembakkan, menarik target sedikit. *-36 Hp; target tertarik 1 meter (single) >jarak jangkauan 5 meter ⚑\n- Efek: 36 dmg + tarik ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Bola hitam kecil dengan cincin ungu tipis, udara melengkung di sekitarnya.\n== Skill 2 ==\nUsulan: Horizon Peristiwa \\cincin gelap muncul di sekitar target dan menyerap MP. *-49 Hp; -29 MP musuh (single) >jarak jangkauan 5 meter ⚑\n- Efek: 49 dmg + serap 29 MP ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Cincin oranye ungu mengecil di sekitar target, angka MP biru melayang.\n== Skill 3 ==\nUsulan: Cakram Akresi \\piringan cahaya ungu oranye berputar mengelilingi Loid. *-17 Hp per detik selama 4 detik (all enemy dalam 2 meter) ⚑\n- Efek: 68 dmg area dekat ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 2 m ⚑\n- Animasi: Piringan tipis berputar di pinggang Loid, makin terang di ujung durasi.\n== Skill 4 ==\nCatatan asli: Black Hole \\Ukuran black hole diukur dengan MP. Karakter yang sisa MP-nya lebih kecil dari MP black hole tertarik masuk dan kalah. Sebelum itu, mereka tidak bisa bergerak dan menyerang. (PDF)\nUsulan: *MP black hole = MP yang Loid pakai (minimal 100), bertambah sebesar damage tiap serangan yang mengenainya; bertahan 5 detik, lalu meledak -152 Hp ke musuh yang tidak tertarik >tarikan diameter 5 meter ⚑\n- Efek: kalah jika MP lebih kecil, atau 152 dmg ⚑\n- MP: 100-140 ⚑\n- Cooldown: 35 dtk ⚑\n- Jangkauan: diameter 5 m ⚑\n- Animasi: Disetujui Bang (PDF): bola hitam dengan cincin cahaya ungu-oranye yang membesar setiap kena serangan, lalu meledak jadi cincin putih yang menyapu arena.\n- Catatan: Ramuan Penyegar Mana bisa melewati batas Max MP, jadi bisa dipakai untuk menahan black hole (PDF).\n== Catatan ==\n- Ukuran black hole diukur dengan MP (PDF).\n- Loid tidak ada di catatan Bang. Konsep dan animasi black hole dari PDF, nama skill 1-3 usulan, angka disesuaikan ke skala PDF.",
+   "tags": [
+    "murid",
+    "pengendali"
+   ]
+  },
+  {
+   "id": "murid-mircea",
+   "title": "Mircea",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Lava magic"
+    ],
+    [
+     "Peran",
+     "Tahan ⚑"
+    ],
+    [
+     "HP",
+     "620 (asli 285)"
+    ],
+    [
+     "MP",
+     "330 (asli 305)"
+    ],
+    [
+     "Regen MP",
+     "6 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#d0663e"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nBerat dan lambat, langkah terasa menghentak. Lahar oranye redup dengan batu hitam retak.\n== Skill 1 ==\nUsulan: Batu Pijar \\bongkahan batu panas dilempar. *-38 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 38 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Batu hitam dengan retakan oranye berpijar terlempar melengkung.\n== Skill 2 ==\nUsulan: Kolam Lahar \\lahar meleleh di lantai <bertahan 3 detik. *-18 Hp per detik (all enemy di kolam) >area diameter 2 meter ⚑\n- Efek: 54 dmg (3 dtk) ⚑\n- MP: 43 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: diameter 2 m ⚑\n- Animasi: Lantai memerah lalu meleleh jadi kolam berbuih pelan.\n== Skill 3 ==\nUsulan: Kulit Batu \\kulit Mircea mengeras seperti batuan beku. *menahan 100 damage, bertahan 3 detik; slowness 20% [ownself] ⚑\n- Efek: shield 100 ⚑\n- MP: 52 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: diri sendiri ⚑\n- Animasi: Lapisan batu hitam merayap menutup lengan dan bahu.\n== Skill 4 ==\nUsulan: Letusan Gunung \\tanah retak dan lahar menyembur ke atas. *-164 Hp (all enemy di area); area terbakar 3 detik -9 Hp per detik >area diameter 4 meter ⚑\n- Efek: 164 dmg + 27 bakar ⚑\n- MP: 127 ⚑\n- Cooldown: 33 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Retakan oranye menyebar, lahar menyembur seperti gunung kecil, abu turun pelan.",
+   "tags": [
+    "murid",
+    "tahan"
+   ]
+  },
+  {
+   "id": "murid-ruben",
+   "title": "Ruben",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Barrier magic"
+    ],
+    [
+     "Peran",
+     "Tahan ⚑"
+    ],
+    [
+     "HP",
+     "565 (asli 265)"
+    ],
+    [
+     "MP",
+     "340 (asli 325)"
+    ],
+    [
+     "Regen MP",
+     "6 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#a6c0e0"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nKokoh dan siaga. Penghalang heksagon bening dengan kilau lavender.\n== Skill 1 ==\nUsulan: Dorongan Perisai \\lempeng penghalang kecil didorong ke depan. *-35 Hp; musuh terdorong 2 meter (single) >jarak jangkauan 4 meter ⚑\n- Efek: 35 dmg + dorong ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Lempeng heksagon meluncur dan pecah saat membentur.\n== Skill 2 ==\nUsulan: Dinding Rintangan \\dinding penghalang tipis berdiri di titik yang dituju. *menahan semua proyektil, hancur setelah 100 damage atau 3 detik >lebar 3 meter, jarak 5 meter ⚑\n- Efek: dinding 100 ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: lebar 3 m ⚑\n- Animasi: Heksagon tersusun cepat dari bawah ke atas.\n== Skill 3 ==\nUsulan: Penjara Kotak \\kotak penghalang mengurung satu musuh. *tidak bisa bergerak atau menyerang 2 detik; 57 stun poin (single) >jarak jangkauan 5 meter ⚑\n- Efek: kurung 2 dtk + 57 stun poin ⚑\n- MP: 58 ⚑\n- Cooldown: 12 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Enam dinding bening menutup dari semua sisi.\n== Skill 4 ==\nUsulan: Benteng Tak Tembus \\kubah penghalang menutup seluruh tim. *shield 80 untuk tiap teman, bertahan 4 detik; saat runtuh -120 Hp ke musuh di dekatnya >area diameter 5 meter ⚑\n- Efek: shield 80 tim + 120 dmg ⚑\n- MP: 133 ⚑\n- Cooldown: 35 dtk ⚑\n- Jangkauan: diameter 5 m ⚑\n- Animasi: Kubah heksagon menutup, retak di akhir, pecahannya terlempar ke luar.\n== Catatan ==\n- Semua perisai Ruben dibatasi waktu, supaya pertarungan tidak berlarut seperti masalah shield Ruben di versi turn-based.",
+   "tags": [
+    "murid",
+    "tahan"
+   ]
+  },
+  {
+   "id": "murid-liora",
+   "title": "Liora",
+   "status": "draf",
+   "fields": [
+    [
+     "Atribut",
+     "Orchid magic"
+    ],
+    [
+     "Peran",
+     "Pendukung ⚑"
+    ],
+    [
+     "HP",
+     "495 (asli 255)"
+    ],
+    [
+     "MP",
+     "330 (asli 310)"
+    ],
+    [
+     "Regen MP",
+     "7 per detik ⚑"
+    ],
+    [
+     "Warna",
+     "#b48ad8"
+    ]
+   ],
+   "body": "== Gaya gerak ==\nElegan dan pelan. Anggrek ungu lavender, cocok dengan warna sihir Accurant.\n== Skill 1 ==\nUsulan: Kelopak Anggrek \\kelopak anggrek ungu melayang lalu menusuk. *-36 Hp (single) >jarak jangkauan 5 meter ⚑\n- Efek: 36 dmg ⚑\n- MP: 23 ⚑\n- Cooldown: 4 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Kelopak melayang pelan, lalu tiba-tiba melesat lurus.\n== Skill 2 ==\nUsulan: Akar Gantung \\akar anggrek turun dari udara dan mengikat. *tidak bisa bergerak 1 detik; -45 Hp; 46 stun poin (single) >jarak jangkauan 5 meter ⚑\n- Efek: 45 dmg + 46 stun poin ⚑\n- MP: 42 ⚑\n- Cooldown: 8 dtk ⚑\n- Jangkauan: 5 m ⚑\n- Animasi: Akar udara putih menjuntai dari atas, melilit bahu target.\n== Skill 3 ==\nUsulan: Nektar Anggrek \\anggrek mekar di samping teman, nektarnya memulihkan. *+38 Hp; regen MP +50% 4 detik (single ally) >jarak jangkauan 4 meter ⚑\n- Efek: +38 Hp + regen MP ⚑\n- MP: 55 ⚑\n- Cooldown: 11 dtk ⚑\n- Jangkauan: 4 m ⚑\n- Animasi: Setangkai anggrek mekar, tetes nektar bercahaya jatuh.\n== Skill 4 ==\nUsulan: Taman Anggrek Bulan \\anggrek ungu tumbuh melingkar di area, harumnya membuat musuh mengantuk. *slowness 50% lalu tertidur 1.5 detik; -128 Hp (all enemy di area) >area diameter 4 meter ⚑\n- Efek: 128 dmg + tidur 1.5 dtk ⚑\n- MP: 127 ⚑\n- Cooldown: 32 dtk ⚑\n- Jangkauan: diameter 4 m ⚑\n- Animasi: Lingkaran anggrek mekar bergantian, kabut ungu tipis, musuh menguap dan terduduk.",
+   "tags": [
+    "murid",
+    "pendukung"
+   ]
+  }
+ ]
+}
